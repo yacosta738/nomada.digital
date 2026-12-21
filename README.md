@@ -16,12 +16,17 @@ pnpm run dev        # http://localhost:4321
 ```bash
 pnpm run build      # genera dist/ (HTML estático, sin servidor)
 pnpm run preview    # sirve dist/ para revisar el build
-pnpm run typecheck  # bun --check (typechecker nativo de Bun)
+pnpm run typecheck  # astro check (diagnósticos TypeScript y Astro)
 ```
 
 Gestor de paquetes: **pnpm** (`pnpm-lock.yaml`). TypeScript en modo
-`astro/tsconfigs/strictest`; el chequeo de tipos usa `bun --check` (typechecker nativo de Bun 1.4.3+) en lugar
-de `tsc`.
+`astro/tsconfigs/strictest`; `astro check` verifica TypeScript y los componentes Astro.
+
+## Formato y lint
+
+- `pnpm run format`: aplica el formato de Biome a los archivos compatibles.
+- `pnpm run lint`: ejecuta el lint de Biome.
+- `pnpm run check`: verifica formato, lint, imports y diagnósticos Astro sin arreglos automáticos.
 
 ## Contenido
 
@@ -51,7 +56,6 @@ Es HTML estático: cualquier host sirve. Opciones rápidas:
   salida `dist/`.
 - **GitHub Pages**: publica `dist/` con la action oficial de Astro.
 - **Tu homelab**: copia `dist/` a tu servidor web (nginx/Caddy) tal cual.
-
 
 ## Feed RSS propio
 
