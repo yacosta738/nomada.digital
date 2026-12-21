@@ -47,3 +47,37 @@ Es HTML estático: cualquier host sirve. Opciones rápidas:
 
 Feed del podcast:
 https://muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952
+
+## Feed RSS propio
+
+La landing genera su propio feed de podcast en **`/feed.xml`**
+(`src/pages/feed.xml.ts`, endpoint estático de Astro) desde los datos de
+`src/data/podcast.ts`: canal (título, descripción, idioma `es`, autor,
+imagen, categoría iTunes Technology, explicit no) y episodios con
+`pubDate`, enclosure MP3 (longitud y tipo), duración iTunes y **GUID
+estable por episodio — nunca cambiar un GUID ya publicado**, o las apps
+duplicarán el episodio.
+
+La URL pública del feed se deriva de la constante `siteUrl` en
+`src/data/podcast.ts` (ahora `https://nomada.digital`, pendiente de
+confirmar dominio final). Si el dominio es otro, cambia solo esa
+constante y reconstruye: botones Apple/Overcast/Pocket Casts y el
+`atom:link` del feed se actualizan solos. El botón RSS usa la ruta
+relativa `/feed.xml`.
+
+El feed anterior de Muse sigue publicado y referenciado como
+`legacyFeed` en `podcast.ts`; los suscriptores actuales no se mueven
+solos al feed propio.
+
+### Mantenimiento al publicar un episodio
+
+1. Añade la entrada al principio de `episodes` en `src/data/podcast.ts`
+   con `title`, `date` ISO con zona, `duration`, `durationSeconds`,
+   `guid` nuevo y estable, `audio` (URL pública del MP3), `audioBytes`
+   (tamaño exacto del archivo) y `cover`.
+2. `npm run build` regenera `dist/feed.xml` junto con la landing.
+3. Despliega `dist/` (o haz push y deja que el host construya).
+
+El cron semanal del podcast debe, tras publicar el episodio, añadir esa
+entrada a este repo y desplegar, para que el feed propio no se quede
+atrás respecto al de Muse.

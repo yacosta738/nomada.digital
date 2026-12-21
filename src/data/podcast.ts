@@ -1,3 +1,9 @@
+// URL pública de la landing. Si el dominio final es otro, cambia SOLO esta
+// constante: el feed propio y los enlaces de suscripción se derivan de ella.
+export const siteUrl = 'https://nomada.digital';
+export const feedPath = '/feed.xml';
+export const feedUrl = `${siteUrl}${feedPath}`;
+
 export const podcast = {
   name: 'Nómada digital',
   tagline: 'Resumen tech de la semana, sin humo.',
@@ -16,30 +22,44 @@ export const podcast = {
       bio: 'Pone las preguntas incómodas: qué cambia de verdad para quien mantiene sistemas en producción.',
     },
   ],
-  feed: 'https://muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952',
+  author: 'Yuniel Acosta Pérez',
+  language: 'es',
+  category: 'Technology',
+  explicit: false,
+  image: '/cover.webp',
+  // Feed propio, generado en /feed.xml desde este mismo archivo.
+  feed: feedUrl,
+  feedPath,
+  // Feed anterior (Muse). Se mantiene publicado; los suscriptores actuales
+  // no se mueven solos al feed propio.
+  legacyFeed:
+    'https://muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952',
   subscribe: [
     {
       label: 'Apple Podcasts',
-      href: 'podcast://muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952',
+      href: `podcast://${feedUrl.replace('https://', '')}`,
     },
     {
       label: 'Overcast',
-      href: 'overcast://x-callback-url/add?url=https%3A%2F%2Fmuse.ai%2Fpodcasts%2Ffeed%2F1547313028458746%2Fc47866cc-0eec-4121-8f14-51e0b91b5952',
+      href: `overcast://x-callback-url/add?url=${encodeURIComponent(feedUrl)}`,
     },
     {
       label: 'Pocket Casts',
-      href: 'pktc://subscribe/muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952',
+      href: `pktc://subscribe/${feedUrl.replace('https://', '')}`,
     },
     {
       label: 'RSS',
-      href: 'https://muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952',
+      href: feedPath,
     },
   ],
   episodes: [
     {
       title: 'Ingeniería de contexto: el bug casi nunca está en el prompt',
-      date: '2026-12-20',
+      date: '2026-12-20T23:43:00+01:00',
       duration: '9:29',
+      durationSeconds: 569,
+      guid: 'nomada-digital-2026-12-20-ingenieria-de-contexto',
+      audioBytes: 9125732,
       summary:
         'Episodio especial: qué es la ingeniería de contexto, el presupuesto de atención, el context rot y por qué recuperar justo a tiempo gana a meterlo todo en el prompt.',
       audio:
@@ -48,8 +68,11 @@ export const podcast = {
     },
     {
       title: 'Resumen tech de la semana: agentes locales, identidad efímera y el susto de Keycloak',
-      date: '2026-12-20',
+      date: '2026-12-20T09:00:00+01:00',
       duration: '9:29',
+      durationSeconds: 569,
+      guid: 'nomada-digital-2026-12-20-resumen-tech-semana',
+      audioBytes: 9131492,
       summary:
         'Agentes que corren en local, identidad efímera para CI y el CVE de Keycloak que obligó a parchear: la semana en diez minutos.',
       audio:
