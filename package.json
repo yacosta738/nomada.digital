@@ -1,1 +1,1 @@
-{"dependencies":{"astro":"^5.0.0"},"name":"nomada-digital-landing","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}
+{"dependencies":{"astro":"^7.4.7"},"name":"nomada-digital-landing","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}
