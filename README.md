@@ -31,7 +31,9 @@ Para añadir un episodio, agrega una entrada al principio de `episodes` con tít
 fecha, duración, resumen, URL del audio y portada en `public/`. El reproductor del
 «Último episodio» toma siempre el primero de la lista.
 
-Portadas en `public/`: `cover.webp` (serie) y `cover-ep1.webp` (episodio 1).
+Portadas en `public/`: `cover.webp`/`cover-ep1.webp` para la landing y
+`cover.jpg`/`cover-ep1.jpg` (1600×1600, RGB) para el feed: Apple Podcasts
+exige JPEG o PNG de 1400–3000 px en `itunes:image`, no acepta WebP.
 
 ## SEO
 
@@ -50,8 +52,6 @@ Es HTML estático: cualquier host sirve. Opciones rápidas:
 - **GitHub Pages**: publica `dist/` con la action oficial de Astro.
 - **Tu homelab**: copia `dist/` a tu servidor web (nginx/Caddy) tal cual.
 
-Feed del podcast:
-https://muse.ai/podcasts/feed/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952
 
 ## Feed RSS propio
 
@@ -79,7 +79,8 @@ solos al feed propio.
 1. Añade la entrada al principio de `episodes` en `src/data/podcast.ts`
    con `title`, `date` ISO con zona, `duration`, `durationSeconds`,
    `guid` nuevo y estable, `audio` (URL pública del MP3), `audioBytes`
-   (tamaño exacto del archivo) y `cover`.
+   (tamaño exacto del archivo), `cover` (WebP para la landing) y
+   `feedCover` (JPEG/PNG 1400–3000 px para Apple Podcasts).
 2. `pnpm run build` regenera `dist/feed.xml` junto con la landing.
 3. Despliega `dist/` (o haz push y deja que el host construya).
 

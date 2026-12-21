@@ -19,6 +19,8 @@ export interface Episode {
   summary: string;
   audio: string;
   cover: string;
+  /** JPEG/PNG 1400-3000px para itunes:image (Apple no acepta WebP). */
+  feedCover: string;
 }
 
 export interface Podcast {
@@ -32,6 +34,8 @@ export interface Podcast {
   category: string;
   explicit: boolean;
   image: string;
+  /** JPEG/PNG 1400-3000px para itunes:image (Apple no acepta WebP). */
+  feedImage: string;
   feed: string;
   feedPath: string;
   legacyFeed: string;
@@ -68,6 +72,7 @@ export const podcast: Podcast = {
   category: 'Technology',
   explicit: false,
   image: '/cover.webp',
+  feedImage: '/cover.jpg',
   // Feed propio, generado en /feed.xml desde este mismo archivo.
   feed: feedUrl,
   feedPath,
@@ -106,6 +111,7 @@ export const podcast: Podcast = {
       audio:
         'https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-caee2a4d-a9e8-421e-91f1-a9e4621b7a3a.mp3',
       cover: '/cover.webp',
+      feedCover: '/cover.jpg',
     },
     {
       title: 'Resumen tech de la semana: agentes locales, identidad efímera y el susto de Keycloak',
@@ -119,6 +125,7 @@ export const podcast: Podcast = {
       audio:
         'https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-06891882-755f-4b00-974a-acd0fcc3170b.mp3',
       cover: '/cover-ep1.webp',
+      feedCover: '/cover-ep1.jpg',
     },
   ],
 };

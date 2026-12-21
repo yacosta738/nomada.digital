@@ -27,7 +27,7 @@ export const GET: APIRoute = () => {
       <enclosure url="${esc(ep.audio)}" length="${ep.audioBytes}" type="audio/mpeg" />
       <itunes:duration>${ep.durationSeconds}</itunes:duration>
       <itunes:explicit>${podcast.explicit ? 'true' : 'false'}</itunes:explicit>
-      <itunes:image href="${esc(abs(ep.cover))}" />
+      <itunes:image href="${esc(abs(ep.feedCover))}" />
     </item>`,
     )
     .join('\n');
@@ -47,10 +47,10 @@ export const GET: APIRoute = () => {
     <itunes:author>${esc(podcast.author)}</itunes:author>
     <itunes:summary>${esc(podcast.description)}</itunes:summary>
     <itunes:explicit>${podcast.explicit ? 'true' : 'false'}</itunes:explicit>
-    <itunes:image href="${esc(abs(podcast.image))}" />
+    <itunes:image href="${esc(abs(podcast.feedImage))}" />
     <itunes:category text="${esc(podcast.category)}" />
     <image>
-      <url>${esc(abs(podcast.image))}</url>
+      <url>${esc(abs(podcast.feedImage))}</url>
       <title>${esc(podcast.name)}</title>
       <link>${esc(siteUrl)}</link>
     </image>

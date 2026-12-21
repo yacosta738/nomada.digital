@@ -1,5 +1,5 @@
 ---
-import { podcast } from '../data/podcast';
+import { podcast, siteUrl } from '../data/podcast';
 import '../styles/global.css';
 
 const title = 'Nómada digital — podcast tech semanal en español';
@@ -37,7 +37,10 @@ const schema = {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/cover.webp" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:image" content={`${siteUrl}${podcast.feedImage}`} />
+    <meta name="twitter:image" content={`${siteUrl}${podcast.feedImage}`} />
+    <link rel="canonical" href={siteUrl} />
     <meta property="og:locale" content="es_ES" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
