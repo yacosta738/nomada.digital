@@ -1,5 +1,5 @@
-import type { APIRoute } from 'astro';
-import { podcast, siteUrl, feedUrl } from '../data/podcast';
+import type { APIRoute } from "astro";
+import { feedUrl, podcast, siteUrl } from "../data/podcast";
 
 // Feed RSS propio del podcast, generado en build desde src/data/podcast.ts.
 // Al publicar un episodio nuevo basta añadir su entrada en podcast.ts
@@ -7,18 +7,19 @@ import { podcast, siteUrl, feedUrl } from '../data/podcast';
 export const prerender = true;
 
 const esc = (s: string): string =>
-  s
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
+	s
+		.replaceAll("&", "&amp;")
+		.replaceAll("<", "&lt;")
+		.replaceAll(">", "&gt;")
+		.replaceAll('"', "&quot;");
 
-const abs = (path: string): string => (path.startsWith('http') ? path : `${siteUrl}${path}`);
+const abs = (path: string): string =>
+	path.startsWith("http") ? path : `${siteUrl}${path}`;
 
 export const GET: APIRoute = () => {
-  const items = podcast.episodes
-    .map(
-      (ep) => `    <item>
+	const items = podcast.episodes
+		.map(
+			(ep) => `    <item>
       <title>${esc(ep.title)}</title>
       <description>${esc(ep.summary)}</description>
       <link>${esc(siteUrl)}</link>
@@ -26,13 +27,13 @@ export const GET: APIRoute = () => {
       <pubDate>${new Date(ep.date).toUTCString()}</pubDate>
       <enclosure url="${esc(ep.audio)}" length="${ep.audioBytes}" type="audio/mpeg" />
       <itunes:duration>${ep.durationSeconds}</itunes:duration>
-      <itunes:explicit>${podcast.explicit ? 'true' : 'false'}</itunes:explicit>
+      <itunes:explicit>${podcast.explicit ? "true" : "false"}</itunes:explicit>
       <itunes:image href="${esc(abs(ep.feedCover))}" />
     </item>`,
-    )
-    .join('\n');
+		)
+		.join("\n");
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"
   xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
   xmlns:atom="http://www.w3.org/2005/Atom"
@@ -46,7 +47,7 @@ export const GET: APIRoute = () => {
     <copyright>© ${new Date().getFullYear()} ${esc(podcast.author)}</copyright>
     <itunes:author>${esc(podcast.author)}</itunes:author>
     <itunes:summary>${esc(podcast.description)}</itunes:summary>
-    <itunes:explicit>${podcast.explicit ? 'true' : 'false'}</itunes:explicit>
+    <itunes:explicit>${podcast.explicit ? "true" : "false"}</itunes:explicit>
     <itunes:image href="${esc(abs(podcast.feedImage))}" />
     <itunes:category text="${esc(podcast.category)}" />
     <image>
@@ -59,7 +60,7 @@ ${items}
 </rss>
 `;
 
-  return new Response(xml, {
-    headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' },
-  });
+	return new Response(xml, {
+		headers: { "Content-Type": "application/rss+xml; charset=utf-8" },
+	});
 };

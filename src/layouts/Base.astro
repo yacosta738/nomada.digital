@@ -1,51 +1,56 @@
 ---
-import { podcast, siteUrl } from '../data/podcast';
-import '../styles/global.css';
+import { podcast, siteUrl } from "../data/podcast";
+import "../styles/global.css";
 
-const title = 'Nómada digital — podcast tech semanal en español';
+const title = "Nómada digital — podcast tech semanal en español";
 const description =
-  'Resumen tech de la semana en 10 minutos para backend engineers y arquitectos: software, IA y seguridad, sin humo. Cada domingo a las 09:00.';
+	"Resumen tech de la semana en 10 minutos para backend engineers y arquitectos: software, IA y seguridad, sin humo. Cada domingo a las 09:00.";
 
 const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'PodcastSeries',
-  name: podcast.name,
-  description: podcast.description,
-  inLanguage: 'es',
-  url: podcast.feed,
-  webFeed: podcast.feed,
-  author: { '@type': 'Person', name: 'Yuniel Acosta Pérez' },
-  episode: podcast.episodes.map((ep) => ({
-    '@type': 'PodcastEpisode',
-    name: ep.title,
-    datePublished: ep.date,
-    description: ep.summary,
-    associatedMedia: { '@type': 'MediaObject', contentUrl: ep.audio },
-  })),
+	"@context": "https://schema.org",
+	"@type": "PodcastSeries",
+	name: podcast.name,
+	description: podcast.description,
+	inLanguage: "es",
+	url: podcast.feed,
+	webFeed: podcast.feed,
+	author: { "@type": "Person", name: "Yuniel Acosta Pérez" },
+	episode: podcast.episodes.map((ep) => ({
+		"@type": "PodcastEpisode",
+		name: ep.title,
+		datePublished: ep.date,
+		description: ep.summary,
+		associatedMedia: { "@type": "MediaObject", contentUrl: ep.audio },
+	})),
 };
 ---
 
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="icon" type="image/webp" href="/cover.webp" />
-    <link rel="alternate" type="application/rss+xml" title={podcast.name} href={podcast.feedPath} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={siteUrl} />
-    <meta property="og:image" content={`${siteUrl}${podcast.feedImage}`} />
-    <meta name="twitter:image" content={`${siteUrl}${podcast.feedImage}`} />
-    <link rel="canonical" href={siteUrl} />
-    <meta property="og:locale" content="es_ES" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  </head>
-  <body>
-    <slot />
-  </body>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{title}</title>
+		<meta name="description" content={description}>
+		<link rel="icon" type="image/webp" href="/cover.webp">
+		<link
+			rel="alternate"
+			type="application/rss+xml"
+			title={podcast.name}
+			href={podcast.feedPath}
+		>
+		<meta property="og:type" content="website">
+		<meta property="og:title" content={title}>
+		<meta property="og:description" content={description}>
+		<meta property="og:url" content={siteUrl}>
+		<meta property="og:image" content={`${siteUrl}${podcast.feedImage}`}>
+		<meta name="twitter:image" content={`${siteUrl}${podcast.feedImage}`}>
+		<link rel="canonical" href={siteUrl}>
+		<meta property="og:locale" content="es_ES">
+		<meta name="twitter:card" content="summary_large_image">
+		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+	</head>
+	<body>
+		<slot />
+	</body>
 </html>
