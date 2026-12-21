@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { podcast } from '../data/podcast';
 
 const latest = podcast.episodes[0];
+if (!latest) throw new Error('podcast.episodes must contain at least one episode');
 const fmtDate = (iso: string) =>
   new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).format(
     new Date(iso.includes('T') ? iso : `${iso}T12:00:00`),

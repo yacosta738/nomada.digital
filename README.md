@@ -7,16 +7,21 @@ español, domingos 09:00 Europe/Madrid). Solo local por ahora: nada desplegado.
 
 ```bash
 cd ~/workspace/nomada-digital-landing
-npm install
-npm run dev        # http://localhost:4321
+pnpm install
+pnpm run dev        # http://localhost:4321
 ```
 
 ## Build
 
 ```bash
-npm run build      # genera dist/ (HTML estático, sin servidor)
-npm run preview    # sirve dist/ para revisar el build
+pnpm run build      # genera dist/ (HTML estático, sin servidor)
+pnpm run preview    # sirve dist/ para revisar el build
+pnpm run typecheck  # bun --check (typechecker nativo de Bun)
 ```
+
+Gestor de paquetes: **pnpm** (`pnpm-lock.yaml`). TypeScript en modo
+`astro/tsconfigs/strictest`; el chequeo de tipos usa `bun --check` (typechecker nativo de Bun 1.4.3+) en lugar
+de `tsc`.
 
 ## Contenido
 
@@ -40,7 +45,7 @@ Portadas en `public/`: `cover.webp` (serie) y `cover-ep1.webp` (episodio 1).
 
 Es HTML estático: cualquier host sirve. Opciones rápidas:
 
-- **Cloudflare Pages / Vercel / Netlify**: conecta el repo, build `npm run build`,
+- **Cloudflare Pages / Vercel / Netlify**: conecta el repo, build `pnpm run build`,
   salida `dist/`.
 - **GitHub Pages**: publica `dist/` con la action oficial de Astro.
 - **Tu homelab**: copia `dist/` a tu servidor web (nginx/Caddy) tal cual.
@@ -75,7 +80,7 @@ solos al feed propio.
    con `title`, `date` ISO con zona, `duration`, `durationSeconds`,
    `guid` nuevo y estable, `audio` (URL pública del MP3), `audioBytes`
    (tamaño exacto del archivo) y `cover`.
-2. `npm run build` regenera `dist/feed.xml` junto con la landing.
+2. `pnpm run build` regenera `dist/feed.xml` junto con la landing.
 3. Despliega `dist/` (o haz push y deja que el host construya).
 
 El cron semanal del podcast debe, tras publicar el episodio, añadir esa

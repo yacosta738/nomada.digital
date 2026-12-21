@@ -6,14 +6,14 @@ import { podcast, siteUrl, feedUrl } from '../data/podcast';
 // (guid estable, audioBytes y durationSeconds) y reconstruir/desplegar.
 export const prerender = true;
 
-const esc = (s: string) =>
+const esc = (s: string): string =>
   s
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 
-const abs = (path: string) => (path.startsWith('http') ? path : `${siteUrl}${path}`);
+const abs = (path: string): string => (path.startsWith('http') ? path : `${siteUrl}${path}`);
 
 export const GET: APIRoute = () => {
   const items = podcast.episodes

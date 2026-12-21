@@ -1,10 +1,51 @@
+export interface Host {
+  name: string;
+  role: string;
+  bio: string;
+}
+
+export interface SubscribeLink {
+  label: string;
+  href: string;
+}
+
+export interface Episode {
+  title: string;
+  date: string;
+  duration: string;
+  durationSeconds: number;
+  guid: string;
+  audioBytes: number;
+  summary: string;
+  audio: string;
+  cover: string;
+}
+
+export interface Podcast {
+  name: string;
+  tagline: string;
+  description: string;
+  schedule: string;
+  hosts: Host[];
+  author: string;
+  language: string;
+  category: string;
+  explicit: boolean;
+  image: string;
+  feed: string;
+  feedPath: string;
+  legacyFeed: string;
+  subscribe: SubscribeLink[];
+  episodes: Episode[];
+}
+
 // URL pública de la landing. Si el dominio final es otro, cambia SOLO esta
 // constante: el feed propio y los enlaces de suscripción se derivan de ella.
-export const siteUrl = 'https://nomada.digital';
-export const feedPath = '/feed.xml';
-export const feedUrl = `${siteUrl}${feedPath}`;
+export const siteUrl: string = 'https://nomada.digital';
+export const feedPath: string = '/feed.xml';
+export const feedUrl: string = `${siteUrl}${feedPath}`;
 
-export const podcast = {
+export const podcast: Podcast = {
   name: 'Nómada digital',
   tagline: 'Resumen tech de la semana, sin humo.',
   description:

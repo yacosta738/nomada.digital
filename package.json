@@ -1,1 +1,20 @@
-{"dependencies":{"astro":"^5.0.0"},"name":"nomada-digital-landing","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  },
+  "name": "nomada-digital-landing",
+  "packageManager": "pnpm@12.30.1",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "typecheck": "bun --check"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
