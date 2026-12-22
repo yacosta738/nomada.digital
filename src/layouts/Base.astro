@@ -1,5 +1,5 @@
 ---
-import { podcast, siteUrl } from "../data/podcast";
+import { podcast, publicPath, siteUrl } from "../data/podcast";
 import "../styles/global.css";
 
 const title = "Nómada digital — podcast tech semanal en español";
@@ -32,12 +32,12 @@ const schema = {
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>{title}</title>
 		<meta name="description" content={description}>
-		<link rel="icon" type="image/webp" href="/cover.webp">
+		<link rel="icon" type="image/webp" href={publicPath("cover.webp")}>
 		<link
 			rel="alternate"
 			type="application/rss+xml"
 			title={podcast.name}
-			href={podcast.feedPath}
+			href={publicPath("feed.xml")}
 		>
 		<meta property="og:type" content="website">
 		<meta property="og:title" content={title}>
