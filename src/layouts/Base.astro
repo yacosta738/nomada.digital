@@ -2,9 +2,8 @@
 import { podcast, publicPath, siteUrl } from "../data/podcast";
 import "../styles/global.css";
 
-const title = "Nómada digital — podcast tech semanal en español";
-const description =
-	"Resumen tech de la semana en 10 minutos para backend engineers y arquitectos: software, IA y seguridad, sin humo. Cada domingo a las 09:00.";
+interface Props { title?: string; description?: string; }
+const { title = "Nómada digital — podcast tech semanal en español", description = "Resumen tech de la semana en 10 minutos para backend engineers y arquitectos: software, IA y seguridad, sin humo. Cada domingo a las 09:00." } = Astro.props;
 
 const schema = {
 	"@context": "https://schema.org",

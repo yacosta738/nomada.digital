@@ -11,6 +11,7 @@ export interface SubscribeLink {
 
 export interface Episode {
 	title: string;
+	slug: string;
 	date: string;
 	duration: string;
 	durationSeconds: number;
@@ -109,6 +110,7 @@ export const podcast: Podcast = {
 	episodes: [
 		{
 			title: "Bun 1.5: verde que no comprueba",
+			slug: "bun-1-5-verde-que-no-comprueba",
 			date: "2026-12-22T14:05:00+01:00",
 			duration: "7:29",
 			durationSeconds: 449,
@@ -121,6 +123,7 @@ export const podcast: Podcast = {
 		},
 		{
 			title: "Ingeniería de contexto: el bug casi nunca está en el prompt",
+			slug: "ingenieria-de-contexto",
 			date: "2026-12-20T23:43:00+01:00",
 			duration: "9:35",
 			durationSeconds: 575,
@@ -135,6 +138,7 @@ export const podcast: Podcast = {
 		{
 			title:
 				"Resumen tech de la semana: agentes locales, identidad efímera y el susto de Keycloak",
+			slug: "resumen-tech-semana-2026-51",
 			date: "2026-12-20T09:00:00+01:00",
 			duration: "9:35",
 			durationSeconds: 575,

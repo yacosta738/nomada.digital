@@ -1,0 +1,35 @@
+---
+import { podcast, publicPath } from "../../data/podcast";
+import { transcripts } from "../../data/transcripts";
+import Base from "../../layouts/Base.astro";
+
+export function getStaticPaths() {
+	return podcast.episodes.map((ep) => ({ params: { slug: ep.slug }, props: { ep } }));
+}
+const { ep } = Astro.props;
+const turns = transcripts[ep.slug] ?? [];
+const fmtDate = (iso: string) =>
+	new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
+---
+<Base title={`${ep.title} — Nómada digital`} description={ep.summary}>
+	<div class="wrap">
+		<header class="site">
+			<a class="logo" href={publicPath("")} aria-label="Nómada digital, inicio">
+				<span>Nómada digital</span>
+			</a>
+		</header>
+		<main class="episode-page">
+			<p class="meta">{fmtDate(ep.date)} · {ep.duration}</p>
+			<h1>{ep.title}</h1>
+			<p class="lede">{ep.summary}</p>
+			<audio controls preload="metadata" src={ep.playerAudio ?? ep.audio}></audio>
+			<section aria-labelledby="transcripcion">
+				<h2 id="transcripcion">Transcripción</h2>
+				{turns.map((t) => (
+					<p class="turn"><strong>{t.speaker}:</strong> {t.text}</p>
+				))}
+			</section>
+			<p><a href={publicPath("")}>← Todos los episodios</a></p>
+		</main>
+	</div>
+</Base>
