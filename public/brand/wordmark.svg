@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 72" fill="none">
+	<title>Nómada digital — wordmark for dark backgrounds</title>
+	<path
+		d="M12 52V12L26 34L34 24L52 52V12"
+		stroke="#64FFDA"
+		stroke-width="7"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+		transform="translate(4 4)"
+	/>
+	<text
+		x="80"
+		y="46"
+		font-family="Arial, Helvetica, sans-serif"
+		font-size="39"
+		font-weight="700"
+		fill="#E2E8F0"
+	>
+		Nómada digital
+	</text>
+</svg>

@@ -16,25 +16,44 @@ const fmtDate = (iso: string) =>
 <Base>
 	<div class="wrap">
 		<header class="site">
-			<div class="logo">Nómada<span> digital</span></div>
-			<div class="meta">{podcast.schedule}</div>
+			<a class="logo" href={publicPath("")} aria-label="Nómada digital, inicio">
+				<img src={publicPath("brand/mark.svg")} width="39" height="39" alt="">
+				<span>Nómada digital</span>
+			</a>
+			<div class="schedule">
+				<span class="signal-dot" aria-hidden="true"></span> Domingos · 09:00
+				<span class="timezone">CET/CEST</span>
+			</div>
 		</header>
 
 		<main>
 			<div class="hero">
 				<img
-					src={publicPath("cover.webp")}
+					src={podcast.image}
 					alt="Portada del podcast Nómada digital"
 					width="480"
 					height="480"
 				>
 				<div>
+					<p class="eyebrow">Podcast semanal / tecnología</p>
+					<h1>Nómada digital<span class="accent">.</span></h1>
 					<p class="tagline">{podcast.tagline}</p>
-					<h1>Nómada digital</h1>
 					<p class="lede">{podcast.description}</p>
+					<p class="edition">
+						<span aria-hidden="true">—</span> Diez minutos · En español
+					</p>
 					<div class="buttons">
 						{podcast.subscribe.map((s, i) => (
 							<a class:list={["btn", { primary: i === 0 }]} href={s.href}>
+								{s.label === "RSS" && (
+									<img
+										class="button-icon"
+										src={publicPath("brand/rss.svg")}
+										alt=""
+										width="16"
+										height="16"
+									>
+								)}
 								{s.label}
 							</a>
 						))}
@@ -43,22 +62,35 @@ const fmtDate = (iso: string) =>
 			</div>
 
 			<section aria-labelledby="ultimo">
-				<h2 id="ultimo">Último episodio</h2>
+				<h2 id="ultimo">
+					<span class="section-index">01 /</span> Último episodio
+				</h2>
 				<div class="player">
-					<p class="meta">{fmtDate(latest.date)} · {latest.duration}</p>
-					<h3>{latest.title}</h3>
-					<p>{latest.summary}</p>
-					<!-- biome-ignore lint/a11y/useMediaCaption: No hay una transcripción real disponible para este episodio. -->
-					<audio
-						controls
-						preload="metadata"
-						src={latest.playerAudio ?? latest.audio}
-					></audio>
+					<img
+						class="player-cover"
+						src={latest.cover}
+						alt=""
+						width="176"
+						height="176"
+					>
+					<div class="player-body">
+						<p class="meta">{fmtDate(latest.date)} · {latest.duration}</p>
+						<h3>{latest.title}</h3>
+						<p>{latest.summary}</p>
+						<!-- biome-ignore lint/a11y/useMediaCaption: No hay una transcripción real disponible para este episodio. -->
+						<audio
+							controls
+							preload="metadata"
+							src={latest.playerAudio ?? latest.audio}
+						></audio>
+					</div>
 				</div>
 			</section>
 
 			<section aria-labelledby="episodios">
-				<h2 id="episodios">Episodios</h2>
+				<h2 id="episodios">
+					<span class="section-index">02 /</span> Episodios
+				</h2>
 				<ul class="episodes">
 					{podcast.episodes.map((ep) => (
 						<li class="episode">
@@ -85,9 +117,18 @@ const fmtDate = (iso: string) =>
 			</section>
 
 			<section aria-labelledby="que-es">
-				<h2 id="que-es">Qué es y para quién</h2>
+				<h2 id="que-es">
+					<span class="section-index">03 /</span> Qué es y para quién
+				</h2>
 				<div class="grid">
 					<div class="card">
+						<img
+							class="card-icon"
+							src={publicPath("brand/signal.svg")}
+							alt=""
+							width="28"
+							height="28"
+						>
 						<h3>La semana, destilada</h3>
 						<p>
 							Software, IA, herramientas de desarrollo y seguridad: lo que pasó,
@@ -96,6 +137,13 @@ const fmtDate = (iso: string) =>
 						</p>
 					</div>
 					<div class="card">
+						<img
+							class="card-icon"
+							src={publicPath("brand/layers.svg")}
+							alt=""
+							width="28"
+							height="28"
+						>
 						<h3>Para quien construye backend</h3>
 						<p>
 							Backend engineers, arquitectos y tech leads que quieren estar al
@@ -104,6 +152,13 @@ const fmtDate = (iso: string) =>
 						</p>
 					</div>
 					<div class="card">
+						<img
+							class="card-icon"
+							src={publicPath("brand/chat.svg")}
+							alt=""
+							width="28"
+							height="28"
+						>
 						<h3>Directo, en español</h3>
 						<p>
 							Nada de tutoriales básicos ni humo de vendor: criterio de
@@ -114,10 +169,15 @@ const fmtDate = (iso: string) =>
 			</section>
 
 			<section aria-labelledby="presentadores">
-				<h2 id="presentadores">Presentadores</h2>
+				<h2 id="presentadores">
+					<span class="section-index">04 /</span> Presentadores
+				</h2>
 				<div class="grid">
 					{podcast.hosts.map((h) => (
 						<div class="card">
+							<span class="host-monogram" aria-hidden="true">
+								{h.name.slice(0, 1)}
+							</span>
 							<h3>{h.name}</h3>
 							<p class="meta">{h.role}</p>
 							<p>{h.bio}</p>
@@ -128,10 +188,11 @@ const fmtDate = (iso: string) =>
 		</main>
 
 		<footer class="site">
-			<p>
-				Nómada digital · {podcast.schedule} ·
-				<a href={publicPath("feed.xml")}>Feed RSS</a>
+			<p class="footer-brand">
+				<img src={publicPath("brand/mark.svg")} width="32" height="32" alt="">
+				<span>Nómada digital</span>
 			</p>
+			<p>{podcast.schedule} · <a href={publicPath("feed.xml")}>Feed RSS</a></p>
 			<p>Un podcast semanal de tecnología en español.</p>
 		</footer>
 	</div>

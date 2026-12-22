@@ -37,9 +37,10 @@ Para añadir un episodio, agrega una entrada al principio de `episodes` con tít
 fecha, duración, resumen, URL del audio y portada en `public/`. El reproductor del
 «Último episodio» toma siempre el primero de la lista.
 
-Portadas en `public/`: `cover.webp`/`cover-ep1.webp` para la landing y
-`cover.jpg`/`cover-ep1.jpg` (1600×1600, RGB) para el feed: Apple Podcasts
-exige JPEG o PNG de 1400–3000 px en `itunes:image`, no acepta WebP.
+Artwork and episode templates live in [the brand guidelines](docs/brand.md).
+Use the versioned WebP assets under `public/brand/` on the landing and their
+1600 × 1600 RGB JPEG counterparts for `itunes:image`. The legacy cover URLs
+remain available to existing clients.
 
 ## SEO
 
