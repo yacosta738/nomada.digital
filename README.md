@@ -1,12 +1,13 @@
 # Nómada digital — landing
 
 Landing estática en Astro para el podcast **Nómada digital** (resumen tech semanal en
-español, domingos 09:00 Europe/Madrid). Solo local por ahora: nada desplegado.
+español, domingos 09:00 Europe/Madrid). Publicada en [nd.yunielacosta.com](https://nd.yunielacosta.com).
 
 ## Verla en local
 
 ```bash
-cd ~/workspace/nomada-digital-landing
+git clone https://github.com/yacosta738/nomada.digital.git
+cd nomada.digital
 pnpm install
 pnpm run dev        # http://localhost:4321
 ```
@@ -45,17 +46,18 @@ exige JPEG o PNG de 1400–3000 px en `itunes:image`, no acepta WebP.
 - Meta título/descripción y Open Graph en `src/layouts/Base.astro`.
 - Schema.org `PodcastSeries` con episodios (`PodcastEpisode`) en JSON-LD.
 - `<link rel="alternate" type="application/rss+xml">` apuntando al feed.
-- Al decidir dominio: añade `site: 'https://tu-dominio'` en `astro.config.mjs` para
-  canonical/OG absolutos y genera `sitemap.xml` + `robots.txt`.
+- El dominio está definido en `astro.config.mjs`; `sitemap.xml` y `robots.txt` apuntan a la URL canónica.
 
-## Desplegar (cuando decidas)
+## Validación y despliegue
 
-Es HTML estático: cualquier host sirve. Opciones rápidas:
+Cada pull request ejecuta `pnpm install --frozen-lockfile`, `pnpm run check`
+y `pnpm run build` en GitHub Actions. El workflow de GitHub Pages vuelve a
+validar y publica `dist/` únicamente tras integrar cambios en `main` (o mediante
+una ejecución manual autorizada). No despliega desde pull requests.
 
-- **Cloudflare Pages / Vercel / Netlify**: conecta el repo, build `pnpm run build`,
-  salida `dist/`.
-- **GitHub Pages**: publica `dist/` con la action oficial de Astro.
-- **Tu homelab**: copia `dist/` a tu servidor web (nginx/Caddy) tal cual.
+La rama `main` exige pull requests y conversaciones resueltas; la automatización
+que publique nuevos episodios debe abrir una rama y una pull request en lugar
+de escribir directamente sobre `main`.
 
 ## Feed RSS propio
 
@@ -85,8 +87,9 @@ solos al feed propio.
    (tamaño exacto del archivo), `cover` (WebP para la landing) y
    `feedCover` (JPEG/PNG 1400–3000 px para Apple Podcasts).
 2. `pnpm run build` regenera `dist/feed.xml` junto con la landing.
-3. Despliega `dist/` (o haz push y deja que el host construya).
+3. Abre una pull request y deja pasar la validación. Al integrar en `main`,
+   GitHub Pages volverá a generar y publicar la landing.
 
 El cron semanal del podcast debe, tras publicar el episodio, añadir esa
-entrada a este repo y desplegar, para que el feed propio no se quede
+entrada mediante una pull request, para que el feed propio no se quede
 atrás respecto al de Muse.
