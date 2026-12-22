@@ -347,3 +347,20 @@ footer p {
 		height: 32px;
 	}
 }
+
+.episode-page {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: 2rem 0 4rem;
+}
+.episode-page audio {
+	width: 100%;
+	margin: 1.5rem 0;
+}
+.episode-page .turn {
+	line-height: 1.7;
+	margin: 0 0 1rem;
+}
+.episode-page .turn strong {
+	color: var(--accent, #f59e0b);
+}

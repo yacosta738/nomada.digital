@@ -108,7 +108,9 @@ const fmtDate = (iso: string) =>
 								</p>
 								<p>{ep.summary}</p>
 								<p>
-									<a href={ep.audio}>Escuchar episodio</a>
+									<a href={publicPath(`episodes/${ep.slug}/`)}>
+										Escuchar y leer transcripción
+									</a>
 								</p>
 							</div>
 						</li>
