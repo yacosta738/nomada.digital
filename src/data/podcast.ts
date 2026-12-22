@@ -44,9 +44,9 @@ export interface Podcast {
 	episodes: Episode[];
 }
 
-// URL pública de la landing. Si el dominio final es otro, cambia SOLO esta
-// constante: el feed propio y los enlaces de suscripción se derivan de ella.
-export const siteUrl: string = "https://nomada.digital";
+// URL pública de la landing, coherente con Astro, robots.txt y sitemap.xml.
+// El feed propio y los enlaces de suscripción se derivan de esta constante.
+export const siteUrl: string = "https://nd.yunielacosta.com";
 export const feedPath: string = "/feed.xml";
 export const feedUrl: string = `${siteUrl}${feedPath}`;
 const baseUrl = import.meta.env.BASE_URL.endsWith("/")
