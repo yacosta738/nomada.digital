@@ -108,6 +108,18 @@ export const podcast: Podcast = {
 	],
 	episodes: [
 		{
+			title: "Bun 1.5: verde que no comprueba",
+			date: "2026-12-22T14:05:00+01:00",
+			duration: "7:29",
+			durationSeconds: 449,
+			guid: "nomada-digital-2026-12-22-bun-1-5",
+			audioBytes: 7207652,
+			summary: `${aiDisclosure} Bun 1.5 cambia defaults: Bun.serve() y bun build ahora usan producción por defecto, y en bun test las aserciones asíncronas necesitan await o pasan sin comprobar nada. Checklist práctica antes de actualizar.`,
+			audio: "https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-4f4cb45d-67e8-486a-8e97-b477c0c4d5a1.mp3",
+			cover: publicPath("brand/series-v1.webp"),
+			feedCover: "/brand/series-v1.jpg",
+		},
+		{
 			title: "Ingeniería de contexto: el bug casi nunca está en el prompt",
 			date: "2026-12-20T23:43:00+01:00",
 			duration: "9:35",
