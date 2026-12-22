@@ -1,5 +1,8 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 
-// Landing estática. `site` debe coincidir con `siteUrl` en src/data/podcast.ts.
-export default defineConfig({ site: "https://nomada.digital" });
+// Landing estática en el subdirectorio del proyecto de GitHub Pages.
+export default defineConfig({
+	base: "/nomada.digital",
+	site: "https://nomada.digital",
+});

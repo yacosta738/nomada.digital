@@ -1,5 +1,5 @@
 ---
-import { podcast } from "../data/podcast";
+import { podcast, publicPath } from "../data/podcast";
 import Base from "../layouts/Base.astro";
 
 const latest = podcast.episodes[0];
@@ -23,7 +23,7 @@ const fmtDate = (iso: string) =>
 		<main>
 			<div class="hero">
 				<img
-					src="/cover.webp"
+					src={publicPath("cover.webp")}
 					alt="Portada del podcast Nómada digital"
 					width="480"
 					height="480"
@@ -49,7 +49,11 @@ const fmtDate = (iso: string) =>
 					<h3>{latest.title}</h3>
 					<p>{latest.summary}</p>
 					<!-- biome-ignore lint/a11y/useMediaCaption: No hay una transcripción real disponible para este episodio. -->
-					<audio controls preload="none" src={latest.audio}></audio>
+					<audio
+						controls
+						preload="metadata"
+						src={latest.playerAudio ?? latest.audio}
+					></audio>
 				</div>
 			</section>
 
@@ -126,7 +130,7 @@ const fmtDate = (iso: string) =>
 		<footer class="site">
 			<p>
 				Nómada digital · {podcast.schedule} ·
-				<a href={podcast.feedPath}>Feed RSS</a>
+				<a href={publicPath("feed.xml")}>Feed RSS</a>
 			</p>
 			<p>Un podcast de Yuniel Acosta Pérez.</p>
 		</footer>

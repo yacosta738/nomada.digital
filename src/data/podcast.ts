@@ -18,6 +18,7 @@ export interface Episode {
 	audioBytes: number;
 	summary: string;
 	audio: string;
+	playerAudio?: string;
 	cover: string;
 	/** JPEG/PNG 1400-3000px para itunes:image (Apple no acepta WebP). */
 	feedCover: string;
@@ -48,6 +49,11 @@ export interface Podcast {
 export const siteUrl: string = "https://nomada.digital";
 export const feedPath: string = "/feed.xml";
 export const feedUrl: string = `${siteUrl}${feedPath}`;
+const baseUrl = import.meta.env.BASE_URL.endsWith("/")
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+export const publicPath = (path: string): string =>
+	`${baseUrl}${path.replace(/^\/+/, "")}`;
 
 export const podcast: Podcast = {
 	name: "Nómada digital",
@@ -71,7 +77,7 @@ export const podcast: Podcast = {
 	language: "es",
 	category: "Technology",
 	explicit: false,
-	image: "/cover.webp",
+	image: publicPath("cover.webp"),
 	feedImage: "/cover.jpg",
 	// Feed propio, generado en /feed.xml desde este mismo archivo.
 	feed: feedUrl,
@@ -95,7 +101,7 @@ export const podcast: Podcast = {
 		},
 		{
 			label: "RSS",
-			href: feedPath,
+			href: publicPath("feed.xml"),
 		},
 	],
 	episodes: [
@@ -110,7 +116,8 @@ export const podcast: Podcast = {
 				"Episodio especial: qué es la ingeniería de contexto, el presupuesto de atención, el context rot y por qué recuperar justo a tiempo gana a meterlo todo en el prompt.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-caee2a4d-a9e8-421e-91f1-a9e4621b7a3a.mp3",
-			cover: "/cover.webp",
+			playerAudio: publicPath("episode-ingenieria-de-contexto.mp3"),
+			cover: publicPath("cover.webp"),
 			feedCover: "/cover.jpg",
 		},
 		{
@@ -125,7 +132,7 @@ export const podcast: Podcast = {
 				"Agentes que corren en local, identidad efímera para CI y el CVE de Keycloak que obligó a parchear: la semana en diez minutos.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-06891882-755f-4b00-974a-acd0fcc3170b.mp3",
-			cover: "/cover-ep1.webp",
+			cover: publicPath("cover-ep1.webp"),
 			feedCover: "/cover-ep1.jpg",
 		},
 	],
