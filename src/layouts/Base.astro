@@ -14,7 +14,7 @@ const schema = {
 	inLanguage: "es",
 	url: podcast.feed,
 	webFeed: podcast.feed,
-	author: { "@type": "Person", name: "Nómada digital" },
+	author: { "@type": "Organization", name: podcast.author },
 	episode: podcast.episodes.map((ep) => ({
 		"@type": "PodcastEpisode",
 		name: ep.title,
@@ -32,7 +32,23 @@ const schema = {
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>{title}</title>
 		<meta name="description" content={description}>
-		<link rel="icon" type="image/webp" href={publicPath("cover.webp")}>
+		<meta name="theme-color" content="#0A192F">
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href={publicPath("brand/favicon-32.png")}
+		>
+		<link
+			rel="icon"
+			type="image/svg+xml"
+			href={publicPath("brand/favicon.svg")}
+		>
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href={publicPath("brand/apple-touch-icon.png")}
+		>
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -43,8 +59,18 @@ const schema = {
 		<meta property="og:title" content={title}>
 		<meta property="og:description" content={description}>
 		<meta property="og:url" content={siteUrl}>
-		<meta property="og:image" content={`${siteUrl}${podcast.feedImage}`}>
-		<meta name="twitter:image" content={`${siteUrl}${podcast.feedImage}`}>
+		<meta property="og:image" content={`${siteUrl}/brand/social-v1.png`}>
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta
+			property="og:image:alt"
+			content="Nómada digital — resumen tech, sin humo."
+		>
+		<meta
+			name="twitter:image:alt"
+			content="Nómada digital — resumen tech, sin humo."
+		>
+		<meta name="twitter:image" content={`${siteUrl}/brand/social-v1.png`}>
 		<link rel="canonical" href={siteUrl}>
 		<meta property="og:locale" content="es_ES">
 		<meta name="twitter:card" content="summary_large_image">

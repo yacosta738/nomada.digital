@@ -1,0 +1,13 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 24 24"
+	fill="none"
+	stroke="#64FFDA"
+	stroke-width="1.8"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+>
+	<title>Conversation</title>
+	<path d="M21 11a9 9 0 0 1-9 9H3l2.2-4.1A9 9 0 1 1 21 11Z" />
+	<path d="M8 11h8" />
+</svg>

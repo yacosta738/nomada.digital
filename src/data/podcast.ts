@@ -77,8 +77,8 @@ export const podcast: Podcast = {
 	language: "es",
 	category: "Technology",
 	explicit: false,
-	image: publicPath("cover.webp"),
-	feedImage: "/cover.jpg",
+	image: publicPath("brand/series-v1.webp"),
+	feedImage: "/brand/series-v1.jpg",
 	// Feed propio, generado en /feed.xml desde este mismo archivo.
 	feed: feedUrl,
 	feedPath,
@@ -117,8 +117,8 @@ export const podcast: Podcast = {
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-caee2a4d-a9e8-421e-91f1-a9e4621b7a3a.mp3",
 			playerAudio: publicPath("episode-ingenieria-de-contexto.mp3"),
-			cover: publicPath("cover.webp"),
-			feedCover: "/cover.jpg",
+			cover: publicPath("brand/contexto-v1.webp"),
+			feedCover: "/brand/contexto-v1.jpg",
 		},
 		{
 			title:
@@ -132,8 +132,8 @@ export const podcast: Podcast = {
 				"Agentes que corren en local, identidad efímera para CI y el CVE de Keycloak que obligó a parchear: la semana en diez minutos.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-06891882-755f-4b00-974a-acd0fcc3170b.mp3",
-			cover: publicPath("cover-ep1.webp"),
-			feedCover: "/cover-ep1.jpg",
+			cover: publicPath("brand/semana-2026-51-v1.webp"),
+			feedCover: "/brand/semana-2026-51-v1.jpg",
 		},
 	],
 };
