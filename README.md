@@ -67,12 +67,11 @@ imagen, categoría iTunes Technology, explicit no) y episodios con
 estable por episodio — nunca cambiar un GUID ya publicado**, o las apps
 duplicarán el episodio.
 
-La URL pública del feed se deriva de la constante `siteUrl` en
-`src/data/podcast.ts` (ahora `https://nomada.digital`, pendiente de
-confirmar dominio final). Si el dominio es otro, cambia solo esa
-constante y reconstruye: botones Apple/Overcast/Pocket Casts y el
-`atom:link` del feed se actualizan solos. El botón RSS usa la ruta
-relativa `/feed.xml`.
+La URL pública del feed se deriva de `siteUrl` en `src/data/podcast.ts`
+(`https://nd.yunielacosta.com`). Los botones Apple/Overcast/Pocket Casts y
+el `atom:link` se actualizan a partir de esa constante. El botón RSS usa
+la ruta relativa `/feed.xml`. Si cambia el dominio, mantén también
+`astro.config.mjs`, `public/robots.txt` y `public/sitemap.xml` coherentes.
 
 El feed anterior de Muse sigue publicado y referenciado como
 `legacyFeed` en `podcast.ts`; los suscriptores actuales no se mueven
