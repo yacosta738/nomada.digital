@@ -63,12 +63,12 @@ export const podcast: Podcast = {
 	schedule: "Domingos 09:00 (Europe/Madrid)",
 	hosts: [
 		{
-			name: "Kuko",
+			name: "David",
 			role: "Presentador",
 			bio: "Pone el contexto: arquitectura, sistemas distribuidos y las decisiones que quedan cuando el hype se va.",
 		},
 		{
-			name: "Alex",
+			name: "May",
 			role: "Presentadora",
 			bio: "Pone las preguntas incómodas: qué cambia de verdad para quien mantiene sistemas en producción.",
 		},
