@@ -55,21 +55,23 @@ const baseUrl = import.meta.env.BASE_URL.endsWith("/")
 export const publicPath = (path: string): string =>
 	`${baseUrl}${path.replace(/^\/+/, "")}`;
 
+const aiDisclosure =
+	"Los presentadores de este podcast son voces generadas por inteligencia artificial.";
+
 export const podcast: Podcast = {
 	name: "Nómada digital",
 	tagline: "Resumen tech de la semana, sin humo.",
-	description:
-		"Podcast semanal en español para backend engineers y arquitectos: qué pasó esta semana en software, IA y seguridad, y por qué te importa en producción. Diez minutos, cada domingo.",
+	description: `${aiDisclosure} Podcast semanal en español para backend engineers y arquitectos: qué pasó esta semana en software, IA y seguridad, y por qué te importa en producción. Diez minutos, cada domingo.`,
 	schedule: "Domingos 09:00 (Europe/Madrid)",
 	hosts: [
 		{
 			name: "David",
-			role: "Presentador",
+			role: "Presentador · voz generada por IA",
 			bio: "Pone el contexto: arquitectura, sistemas distribuidos y las decisiones que quedan cuando el hype se va.",
 		},
 		{
 			name: "May",
-			role: "Presentadora",
+			role: "Presentadora · voz generada por IA",
 			bio: "Pone las preguntas incómodas: qué cambia de verdad para quien mantiene sistemas en producción.",
 		},
 	],
@@ -108,15 +110,13 @@ export const podcast: Podcast = {
 		{
 			title: "Ingeniería de contexto: el bug casi nunca está en el prompt",
 			date: "2026-12-20T23:43:00+01:00",
-			duration: "9:29",
-			durationSeconds: 569,
+			duration: "9:35",
+			durationSeconds: 575,
 			guid: "nomada-digital-2026-12-20-ingenieria-de-contexto",
-			audioBytes: 9125732,
-			summary:
-				"Episodio especial: qué es la ingeniería de contexto, el presupuesto de atención, el context rot y por qué recuperar justo a tiempo gana a meterlo todo en el prompt.",
-			audio:
-				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-caee2a4d-a9e8-421e-91f1-a9e4621b7a3a.mp3",
-			playerAudio: publicPath("episode-ingenieria-de-contexto.mp3"),
+			audioBytes: 9195183,
+			summary: `${aiDisclosure} Episodio especial: qué es la ingeniería de contexto, el presupuesto de atención, el context rot y por qué recuperar justo a tiempo gana a meterlo todo en el prompt.`,
+			audio: `${siteUrl}/episodes/contexto-con-aviso-ia.mp3`,
+			playerAudio: publicPath("episodes/contexto-con-aviso-ia.mp3"),
 			cover: publicPath("brand/contexto-v1.webp"),
 			feedCover: "/brand/contexto-v1.jpg",
 		},
@@ -124,14 +124,12 @@ export const podcast: Podcast = {
 			title:
 				"Resumen tech de la semana: agentes locales, identidad efímera y el susto de Keycloak",
 			date: "2026-12-20T09:00:00+01:00",
-			duration: "9:29",
-			durationSeconds: 569,
+			duration: "9:35",
+			durationSeconds: 575,
 			guid: "nomada-digital-2026-12-20-resumen-tech-semana",
-			audioBytes: 9131492,
-			summary:
-				"Agentes que corren en local, identidad efímera para CI y el CVE de Keycloak que obligó a parchear: la semana en diez minutos.",
-			audio:
-				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-06891882-755f-4b00-974a-acd0fcc3170b.mp3",
+			audioBytes: 9200943,
+			summary: `${aiDisclosure} Agentes que corren en local, identidad efímera para CI y el CVE de Keycloak que obligó a parchear: la semana en diez minutos.`,
+			audio: `${siteUrl}/episodes/semana-2026-51-con-aviso-ia.mp3`,
 			cover: publicPath("brand/semana-2026-51-v1.webp"),
 			feedCover: "/brand/semana-2026-51-v1.jpg",
 		},
