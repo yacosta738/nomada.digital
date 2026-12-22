@@ -1,122 +1,134 @@
 ---
-import Base from '../layouts/Base.astro';
-import { podcast } from '../data/podcast';
+import { podcast } from "../data/podcast";
+import Base from "../layouts/Base.astro";
 
 const latest = podcast.episodes[0];
-if (!latest) throw new Error('podcast.episodes must contain at least one episode');
+if (!latest)
+	throw new Error("podcast.episodes must contain at least one episode");
 const fmtDate = (iso: string) =>
-  new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }).format(
-    new Date(iso.includes('T') ? iso : `${iso}T12:00:00`),
-  );
+	new Intl.DateTimeFormat("es-ES", {
+		day: "numeric",
+		month: "long",
+		year: "numeric",
+	}).format(new Date(iso.includes("T") ? iso : `${iso}T12:00:00`));
 ---
 
 <Base>
-  <div class="wrap">
-    <header class="site">
-      <div class="logo">Nómada<span> digital</span></div>
-      <div class="meta">{podcast.schedule}</div>
-    </header>
+	<div class="wrap">
+		<header class="site">
+			<div class="logo">Nómada<span> digital</span></div>
+			<div class="meta">{podcast.schedule}</div>
+		</header>
 
-    <main>
-      <div class="hero">
-        <img src="/cover.webp" alt="Portada del podcast Nómada digital" width="480" height="480" />
-        <div>
-          <p class="tagline">{podcast.tagline}</p>
-          <h1>Nómada digital</h1>
-          <p class="lede">{podcast.description}</p>
-          <div class="buttons">
-            {
-              podcast.subscribe.map((s, i) => (
-                <a class:list={['btn', { primary: i === 0 }]} href={s.href}>
-                  {s.label}
-                </a>
-              ))
-            }
-          </div>
-        </div>
-      </div>
+		<main>
+			<div class="hero">
+				<img
+					src="/cover.webp"
+					alt="Portada del podcast Nómada digital"
+					width="480"
+					height="480"
+				>
+				<div>
+					<p class="tagline">{podcast.tagline}</p>
+					<h1>Nómada digital</h1>
+					<p class="lede">{podcast.description}</p>
+					<div class="buttons">
+						{podcast.subscribe.map((s, i) => (
+							<a class:list={["btn", { primary: i === 0 }]} href={s.href}>
+								{s.label}
+							</a>
+						))}
+					</div>
+				</div>
+			</div>
 
-      <section aria-labelledby="ultimo">
-        <h2 id="ultimo">Último episodio</h2>
-        <div class="player">
-          <p class="meta">{fmtDate(latest.date)} · {latest.duration}</p>
-          <h3>{latest.title}</h3>
-          <p>{latest.summary}</p>
-          <audio controls preload="none" src={latest.audio}></audio>
-        </div>
-      </section>
+			<section aria-labelledby="ultimo">
+				<h2 id="ultimo">Último episodio</h2>
+				<div class="player">
+					<p class="meta">{fmtDate(latest.date)} · {latest.duration}</p>
+					<h3>{latest.title}</h3>
+					<p>{latest.summary}</p>
+					<!-- biome-ignore lint/a11y/useMediaCaption: No hay una transcripción real disponible para este episodio. -->
+					<audio controls preload="none" src={latest.audio}></audio>
+				</div>
+			</section>
 
-      <section aria-labelledby="episodios">
-        <h2 id="episodios">Episodios</h2>
-        <ul class="episodes">
-          {
-            podcast.episodes.map((ep) => (
-              <li class="episode">
-                <img src={ep.cover} alt="" width="84" height="84" loading="lazy" />
-                <div>
-                  <h3>{ep.title}</h3>
-                  <p class="meta">
-                    {fmtDate(ep.date)} · {ep.duration}
-                  </p>
-                  <p>{ep.summary}</p>
-                  <p>
-                    <a href={ep.audio}>Escuchar episodio</a>
-                  </p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+			<section aria-labelledby="episodios">
+				<h2 id="episodios">Episodios</h2>
+				<ul class="episodes">
+					{podcast.episodes.map((ep) => (
+						<li class="episode">
+							<img
+								src={ep.cover}
+								alt=""
+								width="84"
+								height="84"
+								loading="lazy"
+							/>
+							<div>
+								<h3>{ep.title}</h3>
+								<p class="meta">
+									{fmtDate(ep.date)} · {ep.duration}
+								</p>
+								<p>{ep.summary}</p>
+								<p>
+									<a href={ep.audio}>Escuchar episodio</a>
+								</p>
+							</div>
+						</li>
+					))}
+				</ul>
+			</section>
 
-      <section aria-labelledby="que-es">
-        <h2 id="que-es">Qué es y para quién</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>La semana, destilada</h3>
-            <p>
-              Software, IA, herramientas de desarrollo y seguridad: lo que pasó, verificado, y qué
-              implica para sistemas que corren en producción. Sin política y sin clickbait.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Para quien construye backend</h3>
-            <p>
-              Backend engineers, arquitectos y tech leads que quieren estar al día sin leer cuarenta
-              pestañas. Diez minutos con el café del domingo.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Directo, en español</h3>
-            <p>
-              Nada de tutoriales básicos ni humo de vendor: criterio de ingeniería, con el coste de
-              cada decisión sobre la mesa.
-            </p>
-          </div>
-        </div>
-      </section>
+			<section aria-labelledby="que-es">
+				<h2 id="que-es">Qué es y para quién</h2>
+				<div class="grid">
+					<div class="card">
+						<h3>La semana, destilada</h3>
+						<p>
+							Software, IA, herramientas de desarrollo y seguridad: lo que pasó,
+							verificado, y qué implica para sistemas que corren en producción.
+							Sin política y sin clickbait.
+						</p>
+					</div>
+					<div class="card">
+						<h3>Para quien construye backend</h3>
+						<p>
+							Backend engineers, arquitectos y tech leads que quieren estar al
+							día sin leer cuarenta pestañas. Diez minutos con el café del
+							domingo.
+						</p>
+					</div>
+					<div class="card">
+						<h3>Directo, en español</h3>
+						<p>
+							Nada de tutoriales básicos ni humo de vendor: criterio de
+							ingeniería, con el coste de cada decisión sobre la mesa.
+						</p>
+					</div>
+				</div>
+			</section>
 
-      <section aria-labelledby="presentadores">
-        <h2 id="presentadores">Presentadores</h2>
-        <div class="grid">
-          {
-            podcast.hosts.map((h) => (
-              <div class="card">
-                <h3>{h.name}</h3>
-                <p class="meta">{h.role}</p>
-                <p>{h.bio}</p>
-              </div>
-            ))
-          }
-        </div>
-      </section>
-    </main>
+			<section aria-labelledby="presentadores">
+				<h2 id="presentadores">Presentadores</h2>
+				<div class="grid">
+					{podcast.hosts.map((h) => (
+						<div class="card">
+							<h3>{h.name}</h3>
+							<p class="meta">{h.role}</p>
+							<p>{h.bio}</p>
+						</div>
+					))}
+				</div>
+			</section>
+		</main>
 
-    <footer class="site">
-      <p>
-        Nómada digital · {podcast.schedule} · <a href={podcast.feedPath}>Feed RSS</a>
-      </p>
-      <p>Un podcast de Yuniel Acosta Pérez.</p>
-    </footer>
-  </div>
+		<footer class="site">
+			<p>
+				Nómada digital · {podcast.schedule} ·
+				<a href={podcast.feedPath}>Feed RSS</a>
+			</p>
+			<p>Un podcast de Yuniel Acosta Pérez.</p>
+		</footer>
+	</div>
 </Base>
