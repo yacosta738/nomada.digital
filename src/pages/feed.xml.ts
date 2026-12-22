@@ -46,6 +46,10 @@ export const GET: APIRoute = () => {
     <language>${esc(podcast.language)}</language>
     <copyright>© ${new Date().getFullYear()} ${esc(podcast.author)}</copyright>
     <itunes:author>${esc(podcast.author)}</itunes:author>
+    <itunes:owner>
+      <itunes:name>${esc(podcast.author)}</itunes:name>
+      <itunes:email>nomadadigital738@gmail.com</itunes:email>
+    </itunes:owner>
     <itunes:summary>${esc(podcast.description)}</itunes:summary>
     <itunes:explicit>${podcast.explicit ? "true" : "false"}</itunes:explicit>
     <itunes:image href="${esc(abs(podcast.feedImage))}" />

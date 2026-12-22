@@ -73,7 +73,7 @@ export const podcast: Podcast = {
 			bio: "Pone las preguntas incómodas: qué cambia de verdad para quien mantiene sistemas en producción.",
 		},
 	],
-	author: "Yuniel Acosta Pérez",
+	author: "Nómada digital",
 	language: "es",
 	category: "Technology",
 	explicit: false,
