@@ -76,6 +76,12 @@ el `atom:link` se actualizan a partir de esa constante. El botón RSS usa
 la ruta relativa `/feed.xml`. Si cambia el dominio, mantén también
 `astro.config.mjs`, `public/robots.txt` y `public/sitemap.xml` coherentes.
 
+Las dos primeras ediciones corregidas llevan un aviso audible de IA. Muse genera
+los archivos, pero sus enlaces de descarga revisados son temporales; las copias
+definitivas se sirven por HTTPS desde `public/episodes/`. Los GUID y los enlaces
+históricos se conservan; no se crean entradas duplicadas. Para nuevos episodios
+usa únicamente enclosures permanentes que acepten peticiones HEAD y Range.
+
 El feed anterior de Muse sigue publicado y referenciado como
 `legacyFeed` en `podcast.ts`; los suscriptores actuales no se mueven
 solos al feed propio.
@@ -87,8 +93,14 @@ solos al feed propio.
    `guid` nuevo y estable, `audio` (URL pública del MP3), `audioBytes`
    (tamaño exacto del archivo), `cover` (WebP para la landing) y
    `feedCover` (JPEG/PNG 1400–3000 px para Apple Podcasts).
-2. `pnpm run build` regenera `dist/feed.xml` junto con la landing.
-3. Abre una pull request y deja pasar la validación. Al integrar en `main`,
+2. Si el episodio utiliza voces generadas por IA, incluye al comienzo de la
+   descripción del episodio una declaración clara y añade también un aviso
+   audible al comienzo del MP3 antes de publicarlo. Verifica esta declaración
+   en el archivo real del enclosure (no solo el reproductor web) y actualiza
+   `audioBytes` y `durationSeconds` a partir del MP3 final. No cambies los GUID
+   de episodios ya publicados. [Apple Podcasts, directrices §1.11](https://podcasters.apple.com/es-es/support/891-content-and-subscription-guidelines).
+3. `pnpm run build` regenera `dist/feed.xml` junto con la landing.
+4. Abre una pull request y deja pasar la validación. Al integrar en `main`,
    GitHub Pages volverá a generar y publicar la landing.
 
 El cron semanal del podcast debe, tras publicar el episodio, añadir esa
