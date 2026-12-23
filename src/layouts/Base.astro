@@ -76,7 +76,7 @@ const schema = {
 			content="Nómada digital — resumen tech, sin humo."
 		>
 		<meta name="twitter:image" content={`${siteUrl}/brand/social-v1.png`}>
-		<link rel="canonical" href={siteUrl}>
+		<link rel="canonical" href={new URL(Astro.url.pathname, siteUrl).href}>
 		<meta property="og:locale" content="es_ES">
 		<meta name="twitter:card" content="summary_large_image">
 		<script type="application/ld+json" set:html={JSON.stringify(schema)} />
