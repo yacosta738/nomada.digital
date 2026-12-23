@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nd.yunielacosta.com/sitemap.xml
+Sitemap: https://nd.yunielacosta.com/sitemap-index.xml
