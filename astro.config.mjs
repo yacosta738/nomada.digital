@@ -1,4 +1,5 @@
 // @ts-check
+import { copyFile } from "node:fs/promises";
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import aiReady from "astro-ai-ready";
@@ -11,7 +12,24 @@ export default defineConfig({
 	base: "/",
 	site: "https://nd.yunielacosta.com",
 	integrations: [
-		sitemap(),
+		sitemap({
+			filter: (page) => {
+				const { pathname } = new URL(page);
+				return pathname === "/" || /^\/episodes\/[^/]+\/$/.test(pathname);
+			},
+		}),
+		{
+			name: "legacy-sitemap-url",
+			hooks: {
+				"astro:build:done": async ({ dir }) => {
+					// GitHub Pages sirve estático: la URL antigua del sitemap sigue válida.
+					await copyFile(
+						new URL("sitemap-index.xml", dir),
+						new URL("sitemap.xml", dir),
+					);
+				},
+			},
+		},
 		aiReady({
 			title: "Nómada digital",
 			description:
