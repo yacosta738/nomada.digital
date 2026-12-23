@@ -7,7 +7,7 @@
 		"@astrojs/sitemap": "3.7.8",
 		"@biomejs/biome": "2.6.11",
 		"astro-ai-ready": "0.1.0",
-		"typescript": "^5.9.3"
+		"typescript": "^7.0.0"
 	},
 	"name": "nomada-digital-landing",
 	"packageManager": "pnpm@12.30.1",
