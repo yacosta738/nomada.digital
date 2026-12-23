@@ -47,7 +47,7 @@ remain available to existing clients.
 - Meta título/descripción y Open Graph en `src/layouts/Base.astro`.
 - Schema.org `PodcastSeries` con episodios (`PodcastEpisode`) en JSON-LD.
 - `<link rel="alternate" type="application/rss+xml">` apuntando al feed.
-- El dominio está definido en `astro.config.mjs`; `sitemap.xml` y `robots.txt` apuntan a la URL canónica.
+- El dominio está definido en `astro.config.mjs`; `@astrojs/sitemap` genera `sitemap-index.xml` y sus segmentos desde las páginas públicas. `robots.txt` enlaza el índice y `sitemap.xml` conserva la URL anterior como alias generado.
 
 ## Validación y despliegue
 
@@ -74,7 +74,7 @@ La URL pública del feed se deriva de `siteUrl` en `src/data/podcast.ts`
 (`https://nd.yunielacosta.com`). Los botones Apple/Overcast/Pocket Casts y
 el `atom:link` se actualizan a partir de esa constante. El botón RSS usa
 la ruta relativa `/feed.xml`. Si cambia el dominio, mantén también
-`astro.config.mjs`, `public/robots.txt` y `public/sitemap.xml` coherentes.
+`astro.config.mjs` y `public/robots.txt` coherentes. El sitemap y su verificador derivan el dominio de la configuración de Astro; no hay un sitemap manual que editar.
 
 Las dos primeras ediciones corregidas llevan un aviso audible de IA. Muse genera
 los archivos, pero sus enlaces de descarga revisados son temporales; las copias

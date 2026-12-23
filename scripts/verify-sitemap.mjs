@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
+import config from "../astro.config.mjs";
 
 const output = new URL("../dist/", import.meta.url);
-const site = "https://nd.yunielacosta.com";
+const site = new URL(config.site).origin;
 const read = (path) => readFile(new URL(path, output), "utf8");
 const locations = (xml) =>
 	[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
@@ -14,17 +15,21 @@ assert.equal(
 	index,
 	"Legacy sitemap URL must serve the generated index",
 );
-assert.match(
-	await read("robots.txt"),
-	/^Sitemap: https:\/\/nd\.yunielacosta\.com\/sitemap-index\.xml$/m,
+assert.ok(
+	(await read("robots.txt"))
+		.split(/\r?\n/)
+		.includes(`Sitemap: ${site}/sitemap-index.xml`),
+	"robots.txt must reference the sitemap index on the configured site",
 );
 
 const chunks = locations(index);
 assert.ok(chunks.length > 0);
 const indexed = [];
 for (const chunk of chunks) {
-	assert.match(chunk, /^https:\/\/nd\.yunielacosta\.com\/sitemap-\d+\.xml$/);
-	const xml = await read(new URL(chunk).pathname.slice(1));
+	const url = new URL(chunk);
+	assert.match(url.pathname, /^\/sitemap-\d+\.xml$/);
+	assert.equal(chunk, `${site}${url.pathname}`);
+	const xml = await read(url.pathname.slice(1));
 	assert.match(xml, /<urlset\b/);
 	indexed.push(...locations(xml));
 }
