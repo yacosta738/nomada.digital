@@ -109,6 +109,21 @@ export const podcast: Podcast = {
 	],
 	episodes: [
 		{
+			title: "Skills: enseñar capacidades reutilizables a un agente",
+			slug: "skills-capacidades-reutilizables",
+			date: "2026-12-27T13:00:00+01:00",
+			duration: "10:21",
+			durationSeconds: 621,
+			guid: "nomada-digital-2026-12-27-skills-capacidades-reutilizables",
+			audioBytes: 9963620,
+			summary:
+				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May abren la serie de ingeniería de IA aplicada con las Skills: cómo empaquetar el procedimiento de tu equipo en una carpeta con instrucciones, recursos y scripts que el agente carga solo cuando la tarea lo necesita. Divulgación progresiva en tres niveles, una skill de revisión de pull requests paso a paso, cómo evaluarla con casos reales y los errores que la convierten en un archivo bonito sin valor. Referencias: artículo de ingeniería de Anthropic sobre Agent Skills y especificación abierta en agentskills.io/specification.",
+			audio:
+				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-476e3b55-53d2-4746-bd78-e0ffc18c348f.mp3",
+			cover: publicPath("brand/series-v1.webp"),
+			feedCover: "/brand/series-v1.jpg",
+		},
+		{
 			title:
 				"Resumen tech de la semana: CVE que llegan tarde y pesos abiertos que no caben",
 			slug: "cve-que-llegan-tarde-y-pesos-abiertos-que-no-caben",
