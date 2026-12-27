@@ -109,7 +109,8 @@ export const podcast: Podcast = {
 	],
 	episodes: [
 		{
-			title: "Resumen tech de la semana: CVE que llegan tarde y pesos abiertos que no caben",
+			title:
+				"Resumen tech de la semana: CVE que llegan tarde y pesos abiertos que no caben",
 			slug: "cve-que-llegan-tarde-y-pesos-abiertos-que-no-caben",
 			date: "2026-12-27T09:00:00+01:00",
 			duration: "11:19",
