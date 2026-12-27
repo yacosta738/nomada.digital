@@ -3,6 +3,124 @@ export interface TranscriptTurn {
 	text: string;
 }
 export const transcripts: Record<string, TranscriptTurn[]> = {
+	"skills-capacidades-reutilizables": [
+		{
+			speaker: "David",
+			text: "Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. Bienvenidos a Nómada digital. Soy David, y conmigo está May. Hoy abrimos una serie sobre ingeniería de inteligencia artificial aplicada al desarrollo, y empezamos por la pieza más simple y más infravalorada: las Skills, las capacidades reutilizables que le enseñas a un agente.",
+		},
+		{
+			speaker: "May",
+			text: "Y empezamos por ahí porque es el problema que todo el mundo ha vivido. Le pides a un agente que revise una petición de cambios, un pull request, y lo hace bien. A la semana siguiente se lo pides otra vez, y vuelve a empezar de cero. No recuerda cómo revisa tu equipo, qué mira primero, qué formato queréis en los comentarios, ni qué errores ya habéis pagado caros.",
+		},
+		{
+			speaker: "David",
+			text: "Exacto. El modelo es generalista por diseño. Sabe programar, pero no sabe cómo se trabaja en tu casa. Y la solución habitual, pegar un prompt gigante con todas tus normas en cada conversación, tiene dos problemas. El primero es que ese texto ocupa contexto siempre, aunque la tarea no lo necesite. Y el segundo es que vive en tu portapapeles, no en el repositorio. No se versiona, no se revisa, no se comparte.",
+		},
+		{
+			speaker: "May",
+			text: "Que es justo lo que contábamos en el episodio de ingeniería de contexto. El contexto es un presupuesto de atención finito. Si metes todo siempre, el agente atiende peor a lo que importa en esta tarea concreta.",
+		},
+		{
+			speaker: "David",
+			text: "Una Skill resuelve eso empaquetando el procedimiento. Piensa en la guía de incorporación que le darías a una persona nueva en el equipo. No le entregas la wiki entera el primer día. Le dices: cuando te toque revisar código, este es el procedimiento, estos son los ejemplos buenos, y si aparece este caso raro, consulta este documento. La Skill es esa guía, pero escrita para que la lea un agente justo cuando la necesita.",
+		},
+		{
+			speaker: "May",
+			text: "Vamos a lo concreto. ¿Qué es físicamente una Skill?",
+		},
+		{
+			speaker: "David",
+			text: "Una carpeta. Nada más exótico que eso. Dentro hay un archivo obligatorio llamado SKILL punto eme de, y opcionalmente tres carpetas: scripts, con código ejecutable; references, con documentación adicional; y assets, con plantillas y recursos. El archivo principal empieza con dos datos de metadatos: un nombre y una descripción. Y la descripción tiene una regla que lo cambia todo: debe decir qué hace la Skill y cuándo hay que usarla.",
+		},
+		{
+			speaker: "May",
+			text: "¿Por qué es tan importante esa descripción?",
+		},
+		{
+			speaker: "David",
+			text: "Porque es lo único que el agente ve antes de decidir. Aquí entra el principio central del diseño, que Anthropic llama divulgación progresiva, y que la especificación abierta de Agent Skills describe en tres niveles. Nivel uno: al arrancar, el agente carga solo el nombre y la descripción de cada Skill instalada. La especificación estima unos cien tokens por Skill. Puedes tener decenas instaladas sin llenar la ventana de contexto.",
+		},
+		{
+			speaker: "May",
+			text: "Nivel dos: cuando una tarea encaja con una descripción, el agente lee el cuerpo completo del archivo. La recomendación es mantenerlo por debajo de cinco mil tokens y de quinientas líneas. Y nivel tres: los archivos de apoyo solo se abren si las instrucciones apuntan a ellos y la tarea los necesita. Los scripts, además, se ejecutan sin que su código entre en el contexto. Solo entra el resultado.",
+		},
+		{
+			speaker: "David",
+			text: "Fíjate en la elegancia de eso. El conocimiento puede ser enorme en disco y casi gratis en contexto. Es el mismo patrón que un buen índice en una base de datos: pagas por la entrada, no por la tabla entera.",
+		},
+		{
+			speaker: "May",
+			text: "Un poco de historia para situarlo. Anthropic presentó Agent Skills en octubre de dos mil veinticinco, y en diciembre de ese año publicó el formato como estándar abierto, con la especificación en agentskills punto io. Desde entonces lo han adoptado muchos agentes de código, así que una Skill bien escrita no te ata a un solo proveedor. Es un formato de archivos, no una API propietaria.",
+		},
+		{
+			speaker: "David",
+			text: "Y eso importa porque una Skill es, en el fondo, código de tu equipo. Vive en el repositorio, se revisa en un pull request, se versiona con Git y se puede probar. Si el procedimiento cambia, cambia el archivo, y el cambio queda registrado con autor y motivo. Compara eso con el prompt pegado en un chat, que nadie revisa y que cada persona tiene en una versión distinta.",
+		},
+		{
+			speaker: "May",
+			text: "Vale, bajémoslo a tierra con el ejemplo prometido. Una Skill de revisión de pull requests. ¿Cómo se vería?",
+		},
+		{
+			speaker: "David",
+			text: "La carpeta se llamaría revisión de PR, y la descripción diría algo así: revisa pull requests buscando errores de corrección, seguridad y cobertura de pruebas, con comentarios accionables y severidad. Úsala cuando te pidan revisar un cambio, un diff o una rama. Esa última frase, el cuándo, es la que hace que el agente la active solo, sin que tú tengas que acordarte de invocarla.",
+		},
+		{
+			speaker: "May",
+			text: "Y el cuerpo llevaría el procedimiento paso a paso. Primero, leer el diff completo antes de comentar nada. Segundo, comprobar que el cambio hace lo que dice la descripción del pull request. Tercero, buscar los fallos que tu equipo ya conoce: consultas sin índice, errores tragados en silencio, secretos en el código. Cuarto, verificar que hay pruebas para el comportamiento nuevo. Y quinto, entregar los comentarios ordenados por severidad, cada uno con el archivo, la línea y una propuesta concreta.",
+		},
+		{
+			speaker: "David",
+			text: "Y los recursos harían el resto. En references, la guía de estilo de revisión del equipo y dos o tres ejemplos de revisiones buenas y malas, porque un ejemplo vale más que diez reglas abstractas. En scripts, un comprobador determinista: por ejemplo, un script que verifica que ningún archivo modificado supera cierto tamaño o que no hay marcadores de tarea pendiente sin ticket. Lo determinista lo hace el script, no el modelo. El modelo pone el juicio; el script pone la exactitud.",
+		},
+		{
+			speaker: "May",
+			text: "Esa división me parece la clave. Mucha gente mete en el prompt cosas que debería hacer un programa. Si una comprobación se puede escribir en código, escríbela en código y deja que la Skill lo invoque. El agente gasta su atención en lo que requiere criterio.",
+		},
+		{
+			speaker: "David",
+			text: "Ahora, la parte que casi nadie hace y que separa una Skill seria de un archivo bonito: evaluarla. Una Skill sin evaluación es una opinión. ¿Cómo se evalúa? Con casos. Preparas un conjunto de tareas de ejemplo, por ejemplo cinco pull requests históricos con los comentarios que un revisor humano consideró correctos. Ejecutas el agente con la Skill y sin ella, y comparas: ¿detecta los mismos problemas?, ¿inventa falsos positivos?, ¿se activa cuando debe y se calla cuando no?",
+		},
+		{
+			speaker: "May",
+			text: "Y ese último punto es sutil. La activación también se prueba. Una descripción demasiado amplia hace que la Skill se dispare en tareas que no le tocan, y una demasiado estrecha hace que nunca se use. La descripción es, en la práctica, el clasificador. Hay que tratarla como se trata cualquier interfaz: con ejemplos positivos y negativos.",
+		},
+		{
+			speaker: "David",
+			text: "Exacto. Y cuando la Skill falle en un caso, el arreglo no es reescribirla entera. Es añadir el caso a tu conjunto de evaluación, ajustar la instrucción concreta que falló, y volver a ejecutar. Es el mismo ciclo que con cualquier software: prueba que falla, corrección pequeña, regresión controlada.",
+		},
+		{
+			speaker: "May",
+			text: "Hablemos de los errores comunes, que hay unos cuantos.",
+		},
+		{
+			speaker: "David",
+			text: "El primero: la Skill enciclopedia. Meter todo el conocimiento del equipo en un solo archivo gigante. Eso rompe la divulgación progresiva, porque al activarse carga miles de tokens que la tarea no necesita. La corrección es partir: instrucciones cortas en el archivo principal y detalle en referencias que se leen solo cuando hacen falta, a un nivel de profundidad, sin cadenas de enlaces.",
+		},
+		{
+			speaker: "May",
+			text: "El segundo error: escribir para humanos en vez de para el agente. Frases como ten cuidado con la seguridad no le dicen nada accionable. Lo que funciona es lo verificable: comprueba que toda entrada externa se valida antes de usarse, y si no, coméntalo como hallazgo de severidad alta. Instrucciones que se pueden comprobar, no intenciones.",
+		},
+		{
+			speaker: "David",
+			text: "El tercero: olvidar el cuándo en la descripción. Si solo dice qué hace, el agente no sabe cuándo activarla, y acabas invocándola a mano siempre, con lo que pierdes la mitad del valor. Y el cuarto, el de seguridad: una Skill puede incluir scripts que el agente ejecutará. Instalar Skills de terceros sin leerlas es como ejecutar código de un desconocido con tus permisos. Se auditan como cualquier dependencia: origen confiable, lectura del código, y ojo con las conexiones de red que no vengan a cuento.",
+		},
+		{
+			speaker: "May",
+			text: "Y un matiz de alcance. Una Skill enseña un procedimiento; no da acceso a sistemas. Para conectar el agente con tus herramientas y datos está MCP, el protocolo del que hablaremos en el próximo episodio de la serie. Skill y MCP se complementan: una dice cómo trabajar, el otro da con qué trabajar.",
+		},
+		{
+			speaker: "David",
+			text: "Cerramos con lo accionable, que es la costumbre de la casa. Si quieres empezar esta semana, haz tres cosas. Una: elige el procedimiento que más repites con un agente, probablemente revisar código, escribir notas de versión o preparar una migración. Dos: escribe la Skill mínima, nombre, descripción con el cuándo, y el procedimiento en pasos verificables, con un ejemplo bueno. Tres: guarda dos o tres casos reales como evaluación y comprueba que el agente con la Skill lo hace mejor que sin ella. Si no mejora, la Skill sobra, y también habrás aprendido algo.",
+		},
+		{
+			speaker: "May",
+			text: "Y la idea para llevarse a casa: el modelo pone la capacidad general, pero el procedimiento de tu equipo es tuyo. Empaquetarlo en archivos versionados, que se cargan solo cuando hacen falta y que se pueden evaluar, convierte un truco de prompt en una pieza de ingeniería. Eso es una Skill.",
+		},
+		{
+			speaker: "David",
+			text: "En las notas del episodio dejamos las referencias: el artículo de ingeniería de Anthropic que presentó Agent Skills y la especificación abierta en agentskills punto io. Gracias por escuchar Nómada digital. Nos oímos en el próximo episodio, donde conectamos al agente con herramientas y datos usando MCP.",
+		},
+	],
 	"cve-que-llegan-tarde-y-pesos-abiertos-que-no-caben": [
 		{
 			speaker: "David",
