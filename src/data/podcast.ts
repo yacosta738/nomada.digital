@@ -109,6 +109,21 @@ export const podcast: Podcast = {
 	],
 	episodes: [
 		{
+			title: "Resumen tech de la semana: CVE que llegan tarde y pesos abiertos que no caben",
+			slug: "cve-que-llegan-tarde-y-pesos-abiertos-que-no-caben",
+			date: "2026-12-27T09:00:00+01:00",
+			duration: "11:19",
+			durationSeconds: 679,
+			guid: "nomada-digital-2026-12-27-cve-que-llegan-tarde",
+			audioBytes: 10880612,
+			summary:
+				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May repasan la semana del 21 al 27 de diciembre de 2026: los CVE de Argo CD, Dokploy y authentik que llegaron semanas después del parche, los pesos abiertos de GLM-5.4 y Ling-3.3-flash, el Kimi K3.2 Flash barato pero sin API todavía y el cierre de Cohere con Aleph Alpha, con el ángulo de un ingeniero backend y arquitecto.",
+			audio:
+				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-f274d9f3-5dfe-4868-a15f-1754828bd4eb.mp3",
+			cover: publicPath("brand/series-v1.webp"),
+			feedCover: "/brand/series-v1.jpg",
+		},
+		{
 			title: "Bun 1.5: verde que no comprueba",
 			slug: "bun-1-5-verde-que-no-comprueba",
 			date: "2026-12-22T14:05:00+01:00",

@@ -3,6 +3,120 @@ export interface TranscriptTurn {
 	text: string;
 }
 export const transcripts: Record<string, TranscriptTurn[]> = {
+	"cve-que-llegan-tarde-y-pesos-abiertos-que-no-caben": [
+		{
+			speaker: "David",
+			text: "Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial.",
+		},
+		{
+			speaker: "May",
+			text: "Bienvenidos a Nómada digital. Es domingo veintisiete de diciembre y esta es la semana de Navidad, así que la pregunta es obvia. ¿Pasó algo en tecnología o todo el mundo estaba de vacaciones?",
+		},
+		{
+			speaker: "David",
+			text: "Pasó bastante, May, pero con un patrón curioso. Esta semana no mandaron los lanzamientos brillantes. Mandaron tres cosas que un arquitecto backend debería mirar con calma. Primero, varios fallos críticos recibieron su número CVE semanas después de que el parche ya existiera. Segundo, llegaron pesos abiertos enormes, de esos que no caben en ninguna máquina razonable. Y tercero, el modelo barato de la semana todavía no se puede llamar por API. Es una semana perfecta para hablar de la diferencia entre anunciar y poder usar.",
+		},
+		{
+			speaker: "May",
+			text: "Empecemos por seguridad, que suena a lo urgente. ¿Qué pasó con Argo CD?",
+		},
+		{
+			speaker: "David",
+			text: "Argo CD es la herramienta de GitOps que despliega aplicaciones en Kubernetes desde un repositorio Git. El quince de diciembre el proyecto publicó versiones corregidas y un aviso de seguridad, pero sin número CVE. El número llegó el veinticuatro de diciembre, nueve días después. El fallo principal tiene una puntuación de nueve coma nueve sobre diez. Un enlace simbólico dentro del repositorio puede apuntar al directorio interno de Git del clon que hace el servidor. Al escribir a través de ese enlace, se sobrescribe el archivo que indica la rama actual, Git empieza a tratar el clon como un repositorio desnudo, lee una configuración que viene en el propio repositorio y ejecuta un comando en el servidor. En resumen, quien puede hacer push a un repositorio vigilado por Argo CD puede terminar ejecutando comandos en el repo server, que es justo el componente que guarda credenciales de acceso a tus repositorios.",
+		},
+		{
+			speaker: "May",
+			text: "¿Y qué versiones están a salvo?",
+		},
+		{
+			speaker: "David",
+			text: "Las corregidas son la tres punto cuatro punto diecinueve, la tres punto cinco punto trece y la tres punto seis punto siete. Ojo con esto, porque no hay parche para la rama dos punto equis. Si sigues en la dos, la salida es migrar a la tres o aplicar la mitigación temporal, que es decirle a Git, en su configuración del sistema, que solo abra repositorios desnudos cuando se le pidan de forma explícita. Hay un segundo fallo, también de nueve coma nueve, con un nombre de release de Helm que se convierte en un argumento peligroso cuando Kustomize tiene Helm activado. No hay constancia de explotación activa, pero el vector es feo porque un usuario con permiso de solo lectura en Argo CD puede ser suficiente en una de las rutas. Solo lectura ya no significa inofensivo.",
+		},
+		{
+			speaker: "May",
+			text: "Dijiste que no fue el único caso de CVE tardío. ¿Cuál es el patrón?",
+		},
+		{
+			speaker: "David",
+			text: "Exacto, y aquí está la lección de la semana. Dokploy, la plataforma autoalojada para desplegar aplicaciones y stacks de Docker Compose, corrigió en noviembre una inyección de comandos en su función de parches. La ruta de un archivo de parche se metía tal cual dentro de un comando de shell, entre comillas dobles, y eso no impide que el shell ejecute lo que venga dentro. Además, la ruta podía salir del directorio de la aplicación con secuencias de puntos suspensivos. El arreglo llegó en la versión cero punto treinta y uno, a principios de noviembre. El CVE, con nueve coma nueve, se publicó el veinticinco de diciembre, siete semanas después. Y con authentik, el servidor de inicio de sesión único que mucha gente autoaloja, pasó lo mismo. El veinticinco de noviembre publicó el arreglo para un bypass de autenticación en su integración con nginx, donde nginx y el componente de authentik interpretaban una ruta de forma distinta y una aplicación protegida quedaba abierta sin sesión. El CVE llegó el veintiséis de diciembre, un mes después.",
+		},
+		{
+			speaker: "May",
+			text: "Entonces, si tu escáner de vulnerabilidades solo mira números CVE, durante semanas te dijo que todo estaba bien.",
+		},
+		{
+			speaker: "David",
+			text: "Esa es la frase clave. El CVE es un identificador, no es el aviso. Si tu proceso de parcheo espera a que el escáner pinte algo en rojo, llegas tarde por diseño. Lo que funciona es suscribirse a los avisos de seguridad de los proyectos que operas, los GHSA de GitHub en este caso, y tratar el aviso del mantenedor como la señal de actuar. El CVE llega cuando llega. Y hay un detalle operativo más. En los tres casos el arreglo ya existía antes del ruido. Quien actualiza de forma rutinaria estaba cubierto sin enterarse del titular. La seguridad, muchas veces, es simplemente no quedarse en versiones viejas.",
+		},
+		{
+			speaker: "May",
+			text: "Cambiemos de tercio. Pesos abiertos gigantes. ¿Qué se publicó esta semana?",
+		},
+		{
+			speaker: "David",
+			text: "Dos modelos que cuentan la misma historia desde lados opuestos. El veintitrés de diciembre, Z punto ai publicó los pesos de GLM cinco punto cuatro. Setecientos cincuenta y cuatro mil millones de parámetros, unos setecientos ochenta gigabytes de descarga en su formato por defecto, y una arquitectura curiosa llamada Loop Transformer, donde un bloque de veintiocho capas se ejecuta dos veces. Reutilizas pesos, pero pagas el cómputo dos veces. Y la licencia no es MIT ni Apache. Es una licencia propia, y aquí viene lo interesante. El mismo día de la publicación, unas horas después, la empresa bajó el umbral que obliga a pasar una revisión de seguridad si vendes el modelo como servicio. Pasó de diez mil millones de dólares de ingresos a mil millones. La licencia cambió el día del lanzamiento.",
+		},
+		{
+			speaker: "May",
+			text: "Y el día de Navidad llegó la respuesta contraria, ¿no?",
+		},
+		{
+			speaker: "David",
+			text: "Sí. El veinticinco de diciembre, el equipo de modelos abiertos de Ant Group publicó Ling tres punto tres Flash. Quinientos sesenta mil millones de parámetros totales, veinticinco mil millones activos por token, contexto de un millón de tokens, entrada de texto, imagen y vídeo, y licencia MIT de verdad, sin umbral de ingresos ni revisión previa. Suena a victoria total de lo abierto, hasta que miras la receta de despliegue. Los pesos ocupan unos quinientos sesenta y siete gigabytes y la configuración oficial pide ocho tarjetas gráficas de ciento cuarenta y un gigabytes cada una. Es abierto en el sentido legal. No es ejecutable en el sentido práctico para casi nadie.",
+		},
+		{
+			speaker: "May",
+			text: "¿Entonces qué gana un equipo backend con estos lanzamientos, si no puede correrlos?",
+		},
+		{
+			speaker: "David",
+			text: "Gana tres cosas reales. Primero, presión de precios. Cada peso abierto creíble abarata la API de los demás. Segundo, una opción de salida. Si tu proveedor cambia precios o condiciones, existe un modelo que un tercero puede alojarte sin pedir permiso a nadie, y eso cambia la negociación. Y tercero, una lección de lectura. Cuando evalúes un modelo, mira siempre las tres líneas que no salen en el titular. La licencia exacta, el tamaño real de los pesos y qué hardware pide la receta oficial. Abierto no es un adjetivo, son tres preguntas concretas. Y desconfía de los benchmarks de la semana de lanzamiento, porque casi todos son cifras del propio fabricante sin replicación independiente todavía.",
+		},
+		{
+			speaker: "May",
+			text: "Y hablando de precios, el modelo barato de la semana fue Kimi, ¿verdad?",
+		},
+		{
+			speaker: "David",
+			text: "El veintidós de diciembre, Moonshot lanzó Kimi K tres punto dos Flash, su primer modelo de la gama Flash, pensado para velocidad y coste. Contexto de un millón de tokens, imagen y vídeo nativos, y precios anunciados de treinta centavos de dólar por millón de tokens de entrada y un dólar con veinte por millón de salida. La entrada cacheada baja a seis milésimas de dólar, un noventa y ocho por ciento menos. Es, sobre el papel, el modelo ejecutor ideal. El que le das a los subagentes para el trabajo voluminoso mientras el modelo grande planifica y revisa.",
+		},
+		{
+			speaker: "May",
+			text: "Pero dijiste que hay un asterisco.",
+		},
+		{
+			speaker: "David",
+			text: "Un asterisco grande. Hoy el modelo vive en las aplicaciones de Kimi, pero la API para desarrolladores todavía no está abierta. La propia documentación dice que aún no está disponible en la plataforma y que hay que contactar con ventas. Los pesos abiertos también quedan para las próximas semanas, sin fecha ni licencia anunciada. Así que el precio es un anuncio, no una factura. Si construyes tu presupuesto de agentes sobre esos treinta centavos, estás planificando sobre una promesa. La arquitectura correcta, mientras tanto, es la de siempre. Un enrutador de modelos propio, con el modelo caro para planificar y revisar, el barato para ejecutar, y la capacidad de cambiar de proveedor sin tocar el código de negocio. Cuando la API abra, enchufas y mides. Antes, no.",
+		},
+		{
+			speaker: "May",
+			text: "Nos queda una noticia de empresa. Cohere y Aleph Alpha.",
+		},
+		{
+			speaker: "David",
+			text: "El veintitrés de diciembre se cerró la combinación de Cohere, la empresa canadiense de IA para empresas, con Aleph Alpha, la alemana especializada en IA soberana. Ocho meses después del anuncio y tras las aprobaciones regulatorias, ahora son una sola compañía, con la marca Cohere, anclada en Canadá y Alemania, y con más de mil empleados. El discurso es claro. Gobiernos, bancos y hospitales quieren modelos de frontera sin entregar el control de sus datos a un proveedor extranjero. Y fíjate en los modos de despliegue que venden. Nube, nube privada virtual, en tus propias instalaciones y hasta sistemas aislados sin conexión. Para quien trabaja en banca o en sectores regulados en Europa, esto importa porque la pregunta ya no es solo qué modelo responde mejor. La pregunta es dónde se procesa el prompt, quién opera la máquina y bajo qué jurisdicción quedan los registros. Eso es arquitectura, no marketing.",
+		},
+		{
+			speaker: "May",
+			text: "Aunque cerrar una fusión no es lo mismo que integrar dos productos.",
+		},
+		{
+			speaker: "David",
+			text: "Muy bien visto. No se publicaron los términos económicos, y quedan dos familias de modelos y dos culturas de investigación que tienen que convertirse en una sola línea de producto. El cierre es un hito legal. La integración es el trabajo de verdad, y se juzgará cuando haya precios, descripción del servicio y una ruta de migración para los clientes actuales.",
+		},
+		{
+			speaker: "May",
+			text: "Cerremos con la lista práctica para quien vuelve el lunes.",
+		},
+		{
+			speaker: "David",
+			text: "Cuatro cosas, y ninguna es comprar nada. Una, revisa tus versiones de Argo CD, Dokploy y authentik. Si Argo CD está en la rama dos, planifica la migración a la tres, porque ahí no va a llegar parche. Dos, suscribe a tu equipo a los avisos de seguridad de los proyectos que operáis, no solo al escáner de CVE. Tres, cuando evalúes un modelo abierto, lee licencia, tamaño y receta de hardware antes que el benchmark. Y cuatro, si tu diseño de agentes depende de un precio anunciado pero no facturable, como el de Kimi Flash, déjalo detrás de tu enrutador y no lo metas en el presupuesto hasta poder llamarlo. La semana de Navidad dejó una moraleja sencilla. En tecnología, anunciar es fácil. Lo que cuenta es qué puedes parchear, correr y pagar hoy.",
+		},
+		{
+			speaker: "May",
+			text: "Eso es todo por esta semana en Nómada digital. Nos escuchamos el próximo domingo con lo que traiga la semana.",
+		},
+	],
 	"bun-1-5-verde-que-no-comprueba": [
 		{
 			speaker: "David",
