@@ -39,8 +39,9 @@ fecha, duración, resumen, URL del audio y portada en `public/`. El reproductor 
 
 Artwork and episode templates live in [the brand guidelines](docs/brand.md).
 Use the versioned WebP assets under `public/brand/` on the landing and their
-1600 × 1600 RGB JPEG counterparts for `itunes:image`. The legacy cover URLs
-remain available to existing clients.
+square RGB JPEG counterparts for `itunes:image` (3000 × 3000 for the current
+series cover; 1600 × 1600 for the existing episode templates). The legacy cover
+URLs remain available to existing clients.
 
 ## SEO
 

@@ -78,7 +78,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if args.episode_slug:
         import re
-        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", args.episode_slug) or args.episode_slug in {"series-v1", "contexto-v1", "semana-2026-51-v1"}:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+", args.episode_slug) or args.episode_slug in {"series-v1", "series-v2", "contexto-v1", "semana-2026-51-v1"}:
             parser.error("Use a new, lowercase, versioned episode slug")
         if not args.episode_title or len(args.episode_title) > 3 or any(not line.strip() for line in args.episode_title):
             parser.error("Supply one to three nonempty title lines")
