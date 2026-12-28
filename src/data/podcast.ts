@@ -80,8 +80,8 @@ export const podcast: Podcast = {
 	language: "es",
 	category: "Technology",
 	explicit: false,
-	image: publicPath("brand/series-v1.webp"),
-	feedImage: "/brand/series-v1.jpg",
+	image: publicPath("brand/series-v2.webp"),
+	feedImage: "/brand/series-v2.jpg",
 	// Feed propio, generado en /feed.xml desde este mismo archivo.
 	feed: feedUrl,
 	feedPath,
@@ -120,8 +120,8 @@ export const podcast: Podcast = {
 				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May abren la serie de ingeniería de IA aplicada con las Skills: cómo empaquetar el procedimiento de tu equipo en una carpeta con instrucciones, recursos y scripts que el agente carga solo cuando la tarea lo necesita. Divulgación progresiva en tres niveles, una skill de revisión de pull requests paso a paso, cómo evaluarla con casos reales y los errores que la convierten en un archivo bonito sin valor. Referencias: artículo de ingeniería de Anthropic sobre Agent Skills y especificación abierta en agentskills.io/specification.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-476e3b55-53d2-4746-bd78-e0ffc18c348f.mp3",
-			cover: publicPath("brand/series-v1.webp"),
-			feedCover: "/brand/series-v1.jpg",
+			cover: publicPath("brand/series-v2.webp"),
+			feedCover: "/brand/series-v2.jpg",
 		},
 		{
 			title:
@@ -136,8 +136,8 @@ export const podcast: Podcast = {
 				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May repasan la semana del 21 al 27 de diciembre de 2026: los CVE de Argo CD, Dokploy y authentik que llegaron semanas después del parche, los pesos abiertos de GLM-5.4 y Ling-3.3-flash, el Kimi K3.2 Flash barato pero sin API todavía y el cierre de Cohere con Aleph Alpha, con el ángulo de un ingeniero backend y arquitecto.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-f274d9f3-5dfe-4868-a15f-1754828bd4eb.mp3",
-			cover: publicPath("brand/series-v1.webp"),
-			feedCover: "/brand/series-v1.jpg",
+			cover: publicPath("brand/series-v2.webp"),
+			feedCover: "/brand/series-v2.jpg",
 		},
 		{
 			title: "Bun 1.5: verde que no comprueba",
@@ -150,8 +150,8 @@ export const podcast: Podcast = {
 			summary: `${aiDisclosure} Bun 1.5 cambia defaults: Bun.serve() y bun build ahora usan producción por defecto, y en bun test las aserciones asíncronas necesitan await o pasan sin comprobar nada. Checklist práctica antes de actualizar.`,
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-4f4cb45d-67e8-486a-8e97-b477c0c4d5a1.mp3",
-			cover: publicPath("brand/series-v1.webp"),
-			feedCover: "/brand/series-v1.jpg",
+			cover: publicPath("brand/series-v2.webp"),
+			feedCover: "/brand/series-v2.jpg",
 		},
 		{
 			title: "Ingeniería de contexto: el bug casi nunca está en el prompt",
