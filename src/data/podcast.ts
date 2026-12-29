@@ -92,7 +92,7 @@ export const podcast: Podcast = {
 	subscribe: [
 		{
 			label: "Apple Podcasts",
-			href: `podcast://${feedUrl.replace("https://", "")}`,
+			href: "https://podcasts.apple.com/es/podcast/n%C3%B3mada-digital/id6850645148",
 		},
 		{
 			label: "Overcast",
