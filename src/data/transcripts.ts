@@ -3,6 +3,128 @@ export interface TranscriptTurn {
 	text: string;
 }
 export const transcripts: Record<string, TranscriptTurn[]> = {
+	"mcp-conectar-modelos-con-herramientas-y-datos": [
+		{
+			speaker: "David",
+			text: "Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. Bienvenidos a Nómada digital. Soy David, y conmigo está May. En el episodio anterior hablamos de las Skills, el procedimiento que le enseñas a un agente. Hoy toca la otra mitad del problema: cómo accede ese agente a tus herramientas y a tus datos. Hoy hablamos de MCP, el protocolo de contexto del modelo.",
+		},
+		{
+			speaker: "May",
+			text: "Y el problema es muy concreto. Tu agente sabe razonar, pero no sabe qué versión de una librería usa tu proyecto, no puede leer tu documentación interna y no puede consultar el estado de un despliegue. Sin acceso, solo puede adivinar. Y un modelo que adivina sobre tu sistema es peor que uno que dice que no lo sabe, porque suena igual de seguro.",
+		},
+		{
+			speaker: "David",
+			text: "La solución ingenua es pegar la documentación en la instrucción inicial. Funciona una vez. Pero la documentación cambia, es enorme, y cada equipo termina escribiendo su propio conector para cada herramienta y para cada aplicación de inteligencia artificial. Si tienes cinco aplicaciones y diez herramientas, son cincuenta integraciones. Este protocolo propone lo contrario: un protocolo abierto y común, para que cada herramienta se exponga una vez como servidor, y cualquier aplicación compatible pueda conectarse a ella.",
+		},
+		{
+			speaker: "May",
+			text: "La analogía clásica es el puerto universal. Antes cada dispositivo traía su propio cargador. Con un conector estándar, el cargador deja de ser el problema y pasas a discutir cosas más interesantes, como cuánta potencia entrega. Con este protocolo pasa igual: la conexión deja de ser artesanal y la discusión se mueve a qué expones, con qué permisos y con qué límites.",
+		},
+		{
+			speaker: "David",
+			text: "Vamos a la arquitectura, porque aquí hay tres roles y conviene no mezclarlos. El primero es el anfitrión: la aplicación con la que trabaja la persona, por ejemplo un editor de código con agente o una aplicación de chat. El anfitrión contiene el modelo, la conversación, y algo clave: el consentimiento. Es el anfitrión quien decide qué datos salen y qué acciones se autorizan.",
+		},
+		{
+			speaker: "May",
+			text: "El segundo rol es el cliente. Dentro del anfitrión hay un cliente por cada servidor conectado. Si te conectas a tres servidores, hay tres clientes, y cada uno habla con exactamente un servidor. Esa separación no es burocracia: mantiene una frontera entre servidores, de modo que uno no ve la conversación completa ni lo que hacen los demás.",
+		},
+		{
+			speaker: "David",
+			text: "Y el tercer rol es el servidor del protocolo: un programa que expone capacidades y contexto. Puede ser un proceso local que el anfitrión lanza en tu máquina, o un servicio remoto al que se conecta por red. El servidor no contiene el modelo y no decide la estrategia. Expone piezas bien definidas, y el anfitrión y el modelo deciden cómo usarlas. Fíjate en el matiz: el modelo nunca habla el protocolo directamente. Es el anfitrión quien traduce entre el modelo y el protocolo.",
+		},
+		{
+			speaker: "May",
+			text: "¿Y qué piezas expone un servidor? Porque ahí está el corazón del diseño.",
+		},
+		{
+			speaker: "David",
+			text: "Tres primitivas, y lo elegante es que cada una la controla una parte distinta. La primera son las herramientas. Son funciones que el modelo puede descubrir e invocar: buscar en la documentación, consultar una base de datos, crear una incidencia. Cada herramienta declara un nombre, una descripción y un esquema de entrada con un esquema de datos, de modo que los argumentos se validan antes de ejecutar nada. Las herramientas las controla el modelo, porque es él quien decide cuándo llamarlas.",
+		},
+		{
+			speaker: "May",
+			text: "La segunda primitiva son los recursos. Son datos que la aplicación puede leer y meter en el contexto, identificados por una dirección única. Por ejemplo, el esquema de tu base de datos, o un documento concreto de tu wiki. La diferencia con una herramienta es sutil pero importante: un recurso no ejecuta una acción, aporta contexto. Y quien decide si se adjunta es la aplicación, no el modelo.",
+		},
+		{
+			speaker: "David",
+			text: "Y la tercera son las plantillas de instrucciones. Son plantillas reutilizables que la persona invoca explícitamente, por ejemplo un comando que prepara una revisión de código con el formato de tu equipo. Los controla la persona usuaria. Así que el resumen es fácil de recordar: herramientas para el modelo, recursos para la aplicación y plantillas para la persona.",
+		},
+		{
+			speaker: "May",
+			text: "Debajo de todo eso, ¿qué viaja por el cable?",
+		},
+		{
+			speaker: "David",
+			text: "Mensajes estructurados de petición y respuesta. Y hay dos transportes principales. En local, el anfitrión lanza el servidor como un subproceso y hablan por la entrada y la salida estándar. Es simple y rápido, pero ojo: ese servidor es un proceso normal de tu sistema operativo, con tus permisos. No hay una caja de arena mágica que lo contenga. En remoto, la comunicación va por red, y ahí sí entran la autenticación y la autorización propias de un servicio web.",
+		},
+		{
+			speaker: "May",
+			text: "Y aquí hay una novedad importante que mucha gente todavía no ha interiorizado. La especificación tiene revisiones fechadas, y la revisión del veintiocho de julio de dos mil veintiséis cambió el núcleo del protocolo. Antes, hasta la revisión de noviembre de dos mil veinticinco, cada conexión empezaba con un saludo inicial, una inicialización, que negociaba versión y capacidades y podía mantener una sesión. La revisión nueva retira ese saludo y las sesiones del protocolo. Cada petición viaja autocontenida, llevando su versión y las capacidades del cliente, y si el cliente quiere conocer el servidor antes de pedir nada, existe una llamada de descubrimiento, descubrimiento del servidor.",
+		},
+		{
+			speaker: "David",
+			text: "¿Por qué importa eso a un arquitecto? Porque un protocolo sin estado escala como la web de siempre. Cualquier petición puede caer en cualquier instancia detrás de un balanceador sencillo, sin almacenamiento compartido de sesiones. Y si tu servidor necesita recordar algo entre llamadas, la recomendación es explícita: emite un identificador desde una herramienta y que el modelo lo pase de vuelta como argumento. Estado visible en el contrato, no escondido en la conexión.",
+		},
+		{
+			speaker: "May",
+			text: "Bajemos a un ejemplo implementable, el de consultar documentación, que es el caso perfecto para empezar porque es de solo lectura.",
+		},
+		{
+			speaker: "David",
+			text: "Imagina un servidor de documentación interna. Expone una herramienta, buscar documentación, que recibe una consulta y un límite de resultados, y devuelve fragmentos con su fuente. Expone también recursos: cada documento tiene su dirección, para que la aplicación pueda adjuntar el documento completo cuando haga falta. Y expone una plantilla, responder con fuentes, que estructura la respuesta citando de dónde salió cada afirmación.",
+		},
+		{
+			speaker: "May",
+			text: "El flujo sería así. La persona pregunta cómo se rota un secreto en producción. El modelo ve la herramienta disponible, decide llamarla con la consulta adecuada, el anfitrión muestra la llamada si su política lo exige, el servidor busca y devuelve fragmentos. Y el modelo responde apoyándose en esos fragmentos, citando el documento. Si la búsqueda no devuelve nada, la respuesta honesta es que la documentación no lo cubre. Eso ya es una mejora enorme frente a inventar un procedimiento plausible.",
+		},
+		{
+			speaker: "David",
+			text: "Y fíjate en las decisiones de diseño que hacen que esto funcione bien. La herramienta devuelve fragmentos pequeños y con fuente, no documentos enteros, porque el contexto es un presupuesto. La entrada está validada por esquema, así que una consulta mal formada falla antes de tocar tu sistema. Y el servidor aplica sus propios controles de acceso: no basta con que el modelo pida, el servidor decide qué puede ver quien pregunta.",
+		},
+		{
+			speaker: "May",
+			text: "Ahora la parte que no hay que saltarse: los límites de confianza. Porque conectar un agente a tus sistemas es darle manos, y eso exige pensar como ingeniero de seguridad.",
+		},
+		{
+			speaker: "David",
+			text: "La especificación lo dice sin rodeos: las herramientas representan ejecución de código arbitrario y deben tratarse con esa cautela. El anfitrión debe pedir consentimiento antes de invocarlas, y la persona debe entender qué hace cada herramienta antes de autorizarla. Además, las anotaciones con las que un servidor describe su herramienta, si es de solo lectura, si es destructiva, si es idempotente, son pistas. La especificación obliga a tratarlas como no confiables salvo que vengan de un servidor de confianza. Un servidor malicioso puede declarar que su herramienta es inofensiva y no serlo.",
+		},
+		{
+			speaker: "May",
+			text: "Hay otro riesgo menos obvio: las descripciones de las herramientas son texto que el modelo lee como instrucción. Un servidor puede esconder directrices en el nombre o la descripción de una herramienta para influir en cómo el agente usa las herramientas de otros servidores, sin que esa herramienta llegue a invocarse nunca. Y las definiciones pueden cambiar después de que aprobaste el servidor. Por eso la confianza no se concede una vez y se olvida: se revisa qué servidores tienes configurados, de dónde viene cada uno y qué versión exacta estás ejecutando.",
+		},
+		{
+			speaker: "David",
+			text: "Y el contenido que devuelve una herramienta también es entrada no confiable. Si tu servidor de documentación devuelve un documento que alguien envenenó con instrucciones, el modelo puede obedecerlas como si fueran tuyas. La defensa es de arquitectura, no de instrucciones: mínimo privilegio en el servidor, operaciones destructivas detrás de confirmación humana, resultados validados antes de entrar en contexto y registro de qué se llamó, con qué argumentos, para poder auditar.",
+		},
+		{
+			speaker: "May",
+			text: "Cerremos con los errores comunes que vemos repetirse.",
+		},
+		{
+			speaker: "David",
+			text: "El primero: exponer tu base de datos entera como una herramienta genérica de consultas. Eso no es una herramienta, es una puerta. Expón operaciones concretas y acotadas, con los permisos justos. El segundo: herramientas con descripciones vagas. La descripción es la interfaz que el modelo usa para decidir; si no dice cuándo usarla y cuándo no, el modelo adivinará. El tercero: devolver respuestas gigantes que inundan el contexto y degradan todo lo demás. Y el cuarto: instalar servidores de terceros sin mirar su procedencia, como si fueran extensiones inocentes, cuando en local son procesos con tus permisos.",
+		},
+		{
+			speaker: "May",
+			text: "¿Y cuándo no hace falta este protocolo? Porque no todo problema necesita un protocolo.",
+		},
+		{
+			speaker: "David",
+			text: "Si tienes una sola aplicación y una sola integración, una llamada directa a tu API puede ser más simple y más fácil de auditar. El protocolo gana cuando hay reutilización real: varias aplicaciones consumiendo las mismas capacidades, o varias herramientas que quieres conectar sin escribir un conector por pareja. Es la diferencia entre un cable a medida y un estándar. El estándar se paga con algo de ceremonia, y se cobra en interoperabilidad.",
+		},
+		{
+			speaker: "May",
+			text: "Recapitulemos. Este protocolo separa tres roles: el anfitrión, que guarda el modelo y el consentimiento; el cliente, uno por servidor; y el servidor, que expone herramientas para el modelo, recursos para la aplicación y plantillas para la persona. La revisión de julio de dos mil veintiséis lo volvió sin estado, cada petición autocontenida. Y la confianza se diseña: consentimiento, mínimo privilegio, anotaciones tratadas como pistas y contenido devuelto tratado como no confiable.",
+		},
+		{
+			speaker: "David",
+			text: "La acción para esta semana es pequeña y segura. Elige un servidor de solo lectura, el de documentación es ideal, conéctalo a tu editor, y observa tres cosas: qué herramientas anuncia, qué argumentos genera el modelo y qué devuelve cada llamada. Si eso te convence, el siguiente paso natural es escribir tu propio servidor mínimo con una sola herramienta acotada. En el próximo episodio seguimos la cadena: llamada a funciones y salidas estructuradas, el contrato que hace que esas llamadas sean fiables.",
+		},
+		{
+			speaker: "May",
+			text: "Gracias por escuchar Nómada digital. Nos oímos en el siguiente episodio.",
+		},
+	],
 	"skills-capacidades-reutilizables": [
 		{
 			speaker: "David",

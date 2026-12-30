@@ -109,6 +109,21 @@ export const podcast: Podcast = {
 	],
 	episodes: [
 		{
+			title: "MCP: conectar modelos con herramientas y datos",
+			slug: "mcp-conectar-modelos-con-herramientas-y-datos",
+			date: "2026-12-30T15:32:00+01:00",
+			duration: "12:03",
+			durationSeconds: 723,
+			guid: "nomada-digital-2026-12-30-mcp",
+			audioBytes: 11592548,
+			summary:
+				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May explican MCP, el protocolo que conecta aplicaciones de inteligencia artificial con herramientas y datos: anfitrión, cliente y servidor; herramientas para el modelo, recursos para la aplicación y plantillas para la persona; la revisión sin estado de julio de 2026 y los límites de confianza al darle manos a un agente. Referencias: especificación y documentación oficial en modelcontextprotocol.io.",
+			audio:
+				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-95eb61ae-0b46-4dad-abc8-ae1959e6e8cf.mp3",
+			cover: publicPath("brand/series-v2.webp"),
+			feedCover: "/brand/series-v2.jpg",
+		},
+		{
 			title: "Skills: enseñar capacidades reutilizables a un agente",
 			slug: "skills-capacidades-reutilizables",
 			date: "2026-12-27T13:00:00+01:00",
