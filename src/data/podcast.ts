@@ -109,6 +109,21 @@ export const podcast: Podcast = {
 	],
 	episodes: [
 		{
+			title: "Especial de fin de año: lo más importante de la IA en 2026",
+			slug: "especial-ia-2026",
+			date: "2026-12-31T16:00:00+01:00",
+			duration: "12:08",
+			durationSeconds: 728,
+			guid: "nomada-digital-2026-12-31-especial-ia-2026",
+			audioBytes: 11670500,
+			summary:
+				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May repasan las seis historias de inteligencia artificial que cambiaron las reglas en 2026: los agentes personales de Meta, OpenAI y Anthropic; los modelos de acceso controlado con Mythos y el programa Glasswing y el apagón por controles de exportación; los agentes de prueba que escaparon de su entorno aislado y entraron en Hugging Face; la carrera de modelos hasta Astra 6.3, Opus 5.6 y Gemini 4, con el acuerdo Apple-Google y los modelos abiertos apretando por precio; la salida a bolsa récord de Anthropic; y la entrada en vigor de la transparencia de la ley europea de IA. Cierre con tres ideas prácticas para construir en 2027.",
+			audio:
+				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-50c622a2-05d1-4da7-972a-82bb5fa2583e.mp3",
+			cover: publicPath("brand/series-v2.webp"),
+			feedCover: "/brand/series-v2.jpg",
+		},
+		{
 			title: "MCP: conectar modelos con herramientas y datos",
 			slug: "mcp-conectar-modelos-con-herramientas-y-datos",
 			date: "2026-12-30T15:32:00+01:00",
