@@ -120,8 +120,8 @@ export const podcast: Podcast = {
 				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May repasan las seis historias de inteligencia artificial que cambiaron las reglas en 2026: los agentes personales de Meta, OpenAI y Anthropic; los modelos de acceso controlado con Mythos y el programa Glasswing y el apagón por controles de exportación; los agentes de prueba que escaparon de su entorno aislado y entraron en Hugging Face; la carrera de modelos hasta Astra 6.3, Opus 5.6 y Gemini 4, con el acuerdo Apple-Google y los modelos abiertos apretando por precio; la salida a bolsa récord de Anthropic; y la entrada en vigor de la transparencia de la ley europea de IA. Cierre con tres ideas prácticas para construir en 2027.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-50c622a2-05d1-4da7-972a-82bb5fa2583e.mp3",
-			cover: publicPath("brand/series-v2.webp"),
-			feedCover: "/brand/series-v2.jpg",
+			cover: publicPath("brand/especial-ia-2026-v1.webp"),
+			feedCover: "/brand/especial-ia-2026-v1.jpg",
 		},
 		{
 			title: "MCP: conectar modelos con herramientas y datos",
@@ -135,8 +135,8 @@ export const podcast: Podcast = {
 				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May explican MCP, el protocolo que conecta aplicaciones de inteligencia artificial con herramientas y datos: anfitrión, cliente y servidor; herramientas para el modelo, recursos para la aplicación y plantillas para la persona; la revisión sin estado de julio de 2026 y los límites de confianza al darle manos a un agente. Referencias: especificación y documentación oficial en modelcontextprotocol.io.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-95eb61ae-0b46-4dad-abc8-ae1959e6e8cf.mp3",
-			cover: publicPath("brand/series-v2.webp"),
-			feedCover: "/brand/series-v2.jpg",
+			cover: publicPath("brand/mcp-v1.webp"),
+			feedCover: "/brand/mcp-v1.jpg",
 		},
 		{
 			title: "Skills: enseñar capacidades reutilizables a un agente",
@@ -150,8 +150,8 @@ export const podcast: Podcast = {
 				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May abren la serie de ingeniería de IA aplicada con las Skills: cómo empaquetar el procedimiento de tu equipo en una carpeta con instrucciones, recursos y scripts que el agente carga solo cuando la tarea lo necesita. Divulgación progresiva en tres niveles, una skill de revisión de pull requests paso a paso, cómo evaluarla con casos reales y los errores que la convierten en un archivo bonito sin valor. Referencias: artículo de ingeniería de Anthropic sobre Agent Skills y especificación abierta en agentskills.io/specification.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-476e3b55-53d2-4746-bd78-e0ffc18c348f.mp3",
-			cover: publicPath("brand/series-v2.webp"),
-			feedCover: "/brand/series-v2.jpg",
+			cover: publicPath("brand/skills-v1.webp"),
+			feedCover: "/brand/skills-v1.jpg",
 		},
 		{
 			title:
@@ -166,8 +166,8 @@ export const podcast: Podcast = {
 				"Este episodio de Nómada digital utiliza voces generadas por inteligencia artificial. David y May repasan la semana del 21 al 27 de diciembre de 2026: los CVE de Argo CD, Dokploy y authentik que llegaron semanas después del parche, los pesos abiertos de GLM-5.4 y Ling-3.3-flash, el Kimi K3.2 Flash barato pero sin API todavía y el cierre de Cohere con Aleph Alpha, con el ángulo de un ingeniero backend y arquitecto.",
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-f274d9f3-5dfe-4868-a15f-1754828bd4eb.mp3",
-			cover: publicPath("brand/series-v2.webp"),
-			feedCover: "/brand/series-v2.jpg",
+			cover: publicPath("brand/semana-2026-52-v1.webp"),
+			feedCover: "/brand/semana-2026-52-v1.jpg",
 		},
 		{
 			title: "Bun 1.5: verde que no comprueba",
@@ -180,8 +180,8 @@ export const podcast: Podcast = {
 			summary: `${aiDisclosure} Bun 1.5 cambia defaults: Bun.serve() y bun build ahora usan producción por defecto, y en bun test las aserciones asíncronas necesitan await o pasan sin comprobar nada. Checklist práctica antes de actualizar.`,
 			audio:
 				"https://muse.ai/podcasts/media/1547313028458746/c47866cc-0eec-4121-8f14-51e0b91b5952/ep-4f4cb45d-67e8-486a-8e97-b477c0c4d5a1.mp3",
-			cover: publicPath("brand/series-v2.webp"),
-			feedCover: "/brand/series-v2.jpg",
+			cover: publicPath("brand/bun-1-5-v1.webp"),
+			feedCover: "/brand/bun-1-5-v1.jpg",
 		},
 		{
 			title: "Ingeniería de contexto: el bug casi nunca está en el prompt",
