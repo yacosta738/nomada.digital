@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir, readFile } from "node:fs/promises";
+import { readdir, readFile, stat } from "node:fs/promises";
 import config from "../astro.config.mjs";
 
 const output = new URL("../dist/", import.meta.url);
@@ -49,6 +49,40 @@ for (const path of paths) {
 		`Canonical URL must match sitemap entry for /${path}`,
 	);
 }
+// Check the actual published artwork, not just the source metadata. A missing
+// cover must fail the same build that produces the RSS and HTML.
+const assertAsset = async (href) => {
+	const url = new URL(href, site);
+	assert.equal(url.origin, site, `Unexpected artwork origin: ${href}`);
+	assert.match(
+		url.pathname,
+		/^\/brand\/[a-z0-9][a-z0-9.-]*\.(jpg|jpeg|png|webp|svg)$/i,
+	);
+	const file = await stat(new URL(url.pathname.slice(1), output));
+	assert.ok(file.isFile() && file.size > 0, `Missing artwork: ${href}`);
+};
+const feed = await read("feed.xml");
+const feedImages = [
+	...feed.matchAll(/<itunes:image href="([^"]+)"\s*\/>/g),
+].map((match) => match[1]);
+assert.equal(feedImages.length, episodes.length + 1, "Feed cover count");
+for (const href of feedImages) {
+	assert.match(new URL(href).pathname, /\.(jpg|jpeg|png)$/i);
+	await assertAsset(href);
+}
+const webImages = new Set();
+for (const path of paths) {
+	const html = await read(`${path}index.html`);
+	for (const match of html.matchAll(/<img\b[^>]*\bsrc="(\/brand\/[^"]+)"/g)) {
+		webImages.add(match[1]);
+	}
+}
+assert.ok(webImages.size > 0, "No brand images emitted in HTML");
+for (const href of webImages) await assertAsset(href);
+console.log(
+	`Verified ${feedImages.length} RSS artwork entries and ${webImages.size} web brand assets.`,
+);
+
 console.log(
 	`Verified ${indexed.length} canonical pages, ${chunks.length} sitemap chunk(s), robots.txt and legacy sitemap URL.`,
 );
